@@ -46,7 +46,7 @@ const join = (a: Localized, b: string | Localized, by = ", "): Localized => ({ f
 
 function passagesOf(project: Project): Passage[] {
   const source = both(project.name);
-  const { problem, steps = [], results = [] } = project.details ?? {};
+  const { problem, role, challenge, steps = [], results = [] } = project.details ?? {};
   const parts: [string, Localized][] = [
     ["summary", join(project.title, project.summary, ". ")],
     ...project.points.map((point, i): [string, Localized] => [`point${i}`, point]),
@@ -55,6 +55,8 @@ function passagesOf(project: Project): Passage[] {
     ...results.map(({ value, label }, i): [string, Localized] => [`result${i}`, join(both(value), label, " ")]),
   ];
   if (problem) parts.push(["problem", problem]);
+  if (role) parts.push(["role", role]);
+  if (challenge) parts.push(["challenge", challenge]);
   // The internships have a passage of their own.
   if (project.context && !experiences.some((job) => job.project === project.id)) parts.push(["context", project.context]);
   if (project.award) parts.push(["award", project.award]);

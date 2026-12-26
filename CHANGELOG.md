@@ -5,6 +5,7 @@ To return to one, see [docs/going-back.md](docs/going-back.md).
 
 ## Next version
 
+- The Vermeg page is complete: role, hardest part, results and screenshots.
 - Ready to go online at adem-massous.dev: link previews, sitemap and robots files. The original pictures of the room are no longer public.
 - The right side of the room: a clock on time, three certificates, a printer for the résumé, music, curtains and a ceiling light that lights both sides.
 - A small light blinks on each project of the desk, to show that it can be opened.
