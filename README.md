@@ -7,7 +7,10 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint
+npm run check    # lint and build, run it before each merge
 ```
+
+Versions are listed in [CHANGELOG.md](CHANGELOG.md). To save work or return to an older version, see [docs/going-back.md](docs/going-back.md).
 
 - **Text and links:** `src/content/portfolio.ts`. Fill in a project's `github` or `demo` and its button appears.
 - **Desk artwork:** `public/desk` (landscape) and `public/desk_mobile` (portrait), placed with their `positions.json`. After changing any of these files, run `npm run scene`: it rebuilds the shadows, glows, blurred edges and the night version (lamp off) in `src/components/desk/assets`.

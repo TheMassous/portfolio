@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check": "npm run lint && npm run build",
     "scene": "node scripts/build-scene.mjs && node scripts/build-lamp-off.mjs"
   },
   "dependencies": {
