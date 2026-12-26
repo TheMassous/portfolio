@@ -84,6 +84,44 @@
   }
 }
 
+/* Adem, over the painted one. Only his outline reacts to the pointer: the objects around him keep their place. */
+.adem {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Same box as `hand` in build-scene.mjs. */
+.hand {
+  position: absolute;
+  left: 63.690%;
+  top: 34.656%;
+  width: 5.952%;
+  height: 12.698%;
+}
+.palm {
+  transform-origin: 63% 77%;
+}
+.silhouette {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  clip-path: polygon(64.3% 39%, 65.5% 35.7%, 68.8% 35.7%, 68.8% 43.7%, 71.6% 39.7%, 73.4% 35.1%, 72.8% 31.7%, 72.8% 21.8%, 74.4% 19.8%, 78.5% 19.8%, 80% 22.5%, 80% 33.1%, 82.2% 37.7%, 84.1% 50.3%, 84.3% 64.8%, 83.2% 67.9%, 71.8% 67.9%, 71.8% 54.5%, 69.6% 54.2%, 67.3% 49.6%, 66.4% 45.2%);
+}
+.ademRing {
+  position: absolute;
+  left: 63.8%;
+  top: 19%;
+  width: 21%;
+  height: 49.5%;
+}
+.ademLabel {
+  position: absolute;
+  left: 76.4%;
+  bottom: 81.5%;
+  translate: -50% 0;
+}
+
 /* Slides the name along the object so it never leaves the room. */
 .label {
   translate: calc((var(--l) + var(--w) / 2) * -1%) 0;
@@ -126,6 +164,9 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .room[data-arriving] {
+    pointer-events: none;
+  }
+  .room[data-arriving] .silhouette {
     pointer-events: none;
   }
   .room[data-arriving] .arrival {
@@ -411,6 +452,28 @@
     --t: var(--tt);
     --w: var(--tw);
     --h: var(--th);
+  }
+  .hand {
+    left: 63.757%;
+    top: 38.095%;
+    width: 10.582%;
+    height: 7.143%;
+  }
+  .palm {
+    transform-origin: 59.5% 77.5%;
+  }
+  .silhouette {
+    clip-path: polygon(64.6% 41.3%, 66.5% 38.7%, 73.4% 38.7%, 73.4% 43.5%, 75.7% 43.9%, 79.1% 40.6%, 81% 39.1%, 78.8% 37.2%, 78.6% 33.1%, 81.3% 31.7%, 88% 31.7%, 90.2% 33.5%, 89.9% 37.9%, 92.6% 39.4%, 95.9% 43.9%, 97.9% 52.1%, 96% 59.3%, 91.3% 59.3%, 91.3% 57.7%, 76.7% 57.7%, 76.7% 49.3%, 72.1% 49.4%, 68.5% 45.5%);
+  }
+  .ademRing {
+    left: 63.5%;
+    top: 31.2%;
+    width: 35.5%;
+    height: 28.4%;
+  }
+  .ademLabel {
+    left: 84%;
+    bottom: 68.7%;
   }
   /* Neighbours on a small screen: grow the tap areas away from each other. */
   .object[data-object="frame"]::before {

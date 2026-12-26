@@ -9,6 +9,7 @@ import { ProjectPage } from "@/components/projects/ProjectPage";
 import { projectInLink } from "@/components/projects/links";
 import { useLocale } from "@/lib/locale";
 import { usePointerDrift } from "@/lib/pointer";
+import { Adem } from "./Adem";
 import { Arrival } from "./Arrival";
 import { DeskObject, Hole } from "./DeskObject";
 import { LampSwitch } from "./LampSwitch";
@@ -188,13 +189,14 @@ export function Desk({ onReplayStory, active = true, arrival, greeting: customGr
           id="desk"
           tabIndex={-1}
           aria-label={ui.deskLabel[locale]}
-          className="relative grid min-h-svh place-items-center overflow-hidden bg-night text-paper outline-none"
+          className="relative grid min-h-svh place-items-center overflow-clip bg-night text-paper outline-none"
         >
           <m.div className={styles.room} style={{ transform: roomMove, "--drift": drift.x } as MotionStyle} data-lamp={lampOn ? "on" : "off"} data-arriving={arriving || undefined}>
             <Room priority={priority} />
             {objects.map(({ id }) => (
               <Hole key={id} id={id} opacity={away.includes(id) ? 1 : 0} loading={priority ? "eager" : "lazy"} />
             ))}
+            <Adem locale={locale} loading={priority ? "eager" : "lazy"} />
             <LampSwitch on={lampOn} locale={locale} onToggle={() => setLampOn((on) => !on)} />
             {objects.map((object) => (
               <DeskObject

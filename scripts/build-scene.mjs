@@ -11,6 +11,8 @@
  * - hole-*.webp    the wall behind an object that arrives after the ball, or leaves when its project opens
  * - frame-whole.webp, frame-head.webp  the frame without the bite of the head in front of it, and
  *                  that part of the head (landscape only: elsewhere the frame is whole)
+ * - hand-behind.webp, hand.webp, hand-sleeve.webp  the raised hand of Adem, cut out so that it can wave:
+ *                  the wall behind it, the hand itself, and the cuff that covers its wrist
  * - backdrop.webp  the background with its edges stretched outwards and blurred,
  *                  to fill screens of any shape
  */
@@ -43,6 +45,8 @@ const scenes = [
     smudge: [818, 545, 26],
     // Corners of the frame, in px of its layer, as if the head was not there: tl, tr, br, bl.
     frame: [[9, 3], [89, 2.4], [100, 97.6], [19, 97.5]],
+    // The raised hand, in px: its picture (same box as in Adem.tsx), and what is right of it and not part of it.
+    hand: { x: 856, y: 262, w: 80, h: 96, end: 922 },
   },
   {
     name: "tall",
@@ -51,6 +55,7 @@ const scenes = [
     wallEnds: 402,
     head: [637, 486, 46, 60],
     screen: [[4.2, 16.9], [58.7, 5.3], [65.3, 49.9], [11.7, 67]],
+    hand: { x: 482, y: 512, w: 80, h: 96, end: 553 },
   },
 ];
 
@@ -302,6 +307,54 @@ for (const scene of scenes) {
       return full.data.subarray(f, f + 3);
     };
     await writeSprite(`${out}/frame-head.webp`, head, face, w, o.h);
+  }
+
+  {
+    const { x: left, y: top, w, h, end } = scene.hand;
+    const at = (x, y) => {
+      const i = ((clamp(Math.round(y), 0, h - 1) + top) * W + clamp(Math.round(x), 0, w - 1) + left) * 3;
+      return base.subarray(i, i + 3);
+    };
+    const isCloth = (x, y) => y > 63 && at(x, y)[0] > 165 && at(x, y)[0] - at(x, y)[2] <= 68;
+    const around = [-1, 0, 1];
+    const skin = [];
+    const cloth = [];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const [r, , b] = at(x, y);
+        // Not a lone pale pixel on the edge of the hand.
+        if (isCloth(x, y) && around.every((dy) => around.filter((dx) => isCloth(x + dx, y + dy)).length > 1 || dy < 0)) cloth.push([x, y]);
+        else if (x + left < end && r > 140 && r - b > (y > 63 ? 68 : 40)) skin.push([x, y]);
+      }
+    /** Distance to the nearest of these pixels. */
+    const from = (points) => Float32Array.from({ length: w * h }, (_, i) => Math.min(...points.map(([x, y]) => Math.hypot(x - (i % w), y - Math.floor(i / w)))));
+    const toSkin = from(skin);
+    const toCloth = from(cloth);
+    // The ink lines around them are about 2 px wide.
+    const sleeve = toCloth.map((d, i) => (1 - smooth(1.6, 2.8, d)) * smooth(0.5, 1.5, toSkin[i]));
+    // The wrist goes on under the cuff, or turning it would open a gap.
+    const hand = toSkin.map((d, i) => (toCloth[i] < 1 ? 1 - smooth(6, 7, d) : 1 - smooth(1.9, 2.9, d)));
+    const handColor = (i) => {
+      const [x, y] = [i % w, Math.floor(i / w)];
+      return toCloth[i] < 1 && toSkin[i] > 0.5 ? at(x - 4, y - 8) : at(x, y);
+    };
+    // The wall and the curtain are vertical stripes: each column goes on from above to below the hand.
+    const gone = toSkin.map((d, i) => ((i % w) + left < end && sleeve[i] < 0.5 ? 1 - smooth(4, 6, d) : 0));
+    const behind = (i) => {
+      const x = i % w;
+      const y = Math.floor(i / w);
+      const free = (k) => toSkin[k * w + x] > 5;
+      let up = y;
+      let down = y;
+      while (up > 0 && !free(up)) up--;
+      while (down < h - 1 && !free(down)) down++;
+      const bare = free(down) && toCloth[down * w + x] > 6;
+      const t = bare && down > up ? (y - up) / (down - up) : 0;
+      return [0, 1, 2].map((c) => Math.round(at(x, up)[c] * (1 - t) + at(x, down)[c] * t));
+    };
+    await writeSprite(`${out}/hand-behind.webp`, gone, behind, w, h);
+    await writeSprite(`${out}/hand.webp`, hand, handColor, w, h);
+    await writeSprite(`${out}/hand-sleeve.webp`, sleeve, (i) => at(i % w, Math.floor(i / w)), w, h);
   }
 
   // Stretch the outermost pixels outwards, then blur: 60% more on each side.
