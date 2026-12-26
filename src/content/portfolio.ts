@@ -1,0 +1,592 @@
+/**
+ * All the text of the site, in French and English.
+ * Source: the CV, and the GitHub repositories of the projects that have one. To add a project link, fill in `github` or `demo`:
+ * the button appears on its own once the link is not empty.
+ */
+
+export const locales = ["fr", "en"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "fr";
+
+export type Localized = Record<Locale, string>;
+
+export type ProjectId =
+  | "vermeg"
+  | "gymz"
+  | "chestxpert"
+  | "twitter"
+  | "teachini"
+  | "english";
+
+export interface Project {
+  id: ProjectId;
+  /** Short name, shown above the object and in the list. */
+  name: string | Localized;
+  title: Localized;
+  /** Where and when: company and dates, or competition. */
+  context?: Localized;
+  award?: Localized;
+  stack: string[];
+  /** One line for the "View all projects" list. */
+  summary: Localized;
+  points: Localized[];
+  github?: string;
+  demo?: string;
+  /** For the project's own page. Anything left empty stays hidden. */
+  details?: ProjectExtras;
+}
+
+export interface ProjectExtras {
+  /** Which problem it solves, and for whom. */
+  problem?: Localized;
+  /** What Adem did, and the size of the team. */
+  role?: Localized;
+  /** How it works, one short sentence per step, in order. */
+  steps?: Localized[];
+  /** The hardest part, and how it was solved. */
+  challenge?: Localized;
+  /** Real figures only, e.g. { value: "…", label: { fr: "…", en: "…" } }. */
+  results?: { value: string | Localized; label: Localized }[];
+  /** Files in public/projects/<project>/, with their size in px. `alt` is also the caption. */
+  screenshots?: { src: string; width: number; height: number; alt: Localized }[];
+}
+
+export const profile = {
+  name: "Adem Massous",
+  role: {
+    fr: "Élève ingénieur en informatique, data et IA (EILCO)",
+    en: "Engineering student in CS, data and AI (EILCO)",
+  },
+  pitch: {
+    fr: "Élève ingénieur en informatique à l’EILCO, titulaire d’une licence en génie logiciel, je recherche une alternance de deux ans en data et intelligence artificielle.",
+    en: "I’m a computer science engineering student at EILCO with a bachelor’s degree in software engineering, looking for a two-year apprenticeship in data and artificial intelligence.",
+  },
+  availability: {
+    fr: "Disponible en septembre 2027, au rythme de 2 semaines / 2 semaines",
+    en: "Available in September 2027, alternating between work and school every two weeks",
+  },
+  location: "Calais, France",
+  email: "ademmassous789@gmail.com",
+  linkedin: "https://linkedin.com/in/ademmassous/",
+  github: "https://github.com/TheMassous",
+  /** Public copy of the CV, without the phone number. */
+  cv: "/CV-MassousAdem-alternance.pdf",
+} satisfies Record<string, string | Localized>;
+
+export const projects: Project[] = [
+  {
+    id: "vermeg",
+    name: { fr: "Stage Vermeg", en: "Vermeg internship" },
+    title: {
+      fr: "Stagiaire développeur full stack et intelligence artificielle",
+      en: "Full-Stack and AI Developer Intern",
+    },
+    context: {
+      fr: "Vermeg, Tunis, Tunisie · février 2026 – mai 2026",
+      en: "Vermeg, Tunis, Tunisia · February 2026 – May 2026",
+    },
+    stack: ["Java 21", "Spring Boot", "React.js", "FastAPI", "PostgreSQL", "LLM (Qwen2.5)", "RAG", "scikit-learn", "Jira API", "Docker"],
+    summary: {
+      fr: "SmartPack : une plateforme qui prépare les livraisons, les simule et propose des corrections par IA.",
+      en: "SmartPack: a platform that builds deliveries, simulates them and suggests AI fixes.",
+    },
+    points: [
+      {
+        fr: "Développement de SmartPack, une plateforme de gestion des releases reliée à Jira, avec un backend Spring Boot, une interface React et quatre services Python",
+        en: "Built SmartPack, a release management platform connected to Jira, with a Spring Boot backend, a React interface and four Python services",
+      },
+      {
+        fr: "Assistant IA fondé sur le RAG, qui analyse les configurations XML, explique les erreurs de simulation et propose un fichier corrigé",
+        en: "RAG-based AI assistant that analyzes XML configurations, explains simulation errors and suggests a corrected file",
+      },
+      {
+        fr: "Génération automatique des packages de livraison et des notes de version en PDF, avec vérification d’intégrité SHA-256",
+        en: "Automated delivery packages and PDF release notes, with SHA-256 integrity checks",
+      },
+    ],
+    github: "https://github.com/TheMassous/Projet-PFE-SmartPack",
+    demo: "",
+    details: {
+      problem: {
+        fr: "Une livraison rassemble des scripts SQL et des fichiers de configuration issus de plusieurs tickets Jira. Un fichier invalide, manquant ou chargé avant celui dont il dépend suffit à faire échouer la simulation.",
+        en: "A delivery brings together SQL scripts and configuration files from several Jira tickets. One file that is invalid, missing or loaded before the file it depends on is enough to make the simulation fail.",
+      },
+      role: { fr: "", en: "" },
+      steps: [
+        {
+          fr: "Les tickets et les releases sont synchronisés avec Jira toutes les dix minutes.",
+          en: "Tickets and releases sync with Jira every ten minutes.",
+        },
+        {
+          fr: "Les fichiers ajoutés à chaque ticket sont versionnés. Des règles, des modèles de machine learning et un LLM peuvent les contrôler.",
+          en: "Files added to each ticket are versioned. Rules, machine learning models and an LLM can check them.",
+        },
+        {
+          fr: "La plateforme trie les fichiers selon leurs dépendances et détecte les cycles.",
+          en: "The platform sorts the files by their dependencies and detects cycles.",
+        },
+        {
+          fr: "Elle crée le package ZIP, son manifeste et les notes de version, puis un moteur de simulation signale les erreurs.",
+          en: "It creates the ZIP package, its manifest and the release notes, and a simulation engine reports any errors.",
+        },
+        {
+          fr: "Pour chaque erreur, l’assistant cherche des fichiers proches, explique la cause et propose une correction. Un développeur la relit, la modifie si besoin et l’applique dans une nouvelle version.",
+          en: "For each error, the assistant looks up similar files, explains the cause and suggests a fix. A developer reviews it, edits it if needed and applies it as a new version.",
+        },
+      ],
+      challenge: { fr: "", en: "" },
+      results: [],
+      screenshots: [],
+    },
+  },
+  {
+    id: "gymz",
+    name: "GymZ",
+    title: {
+      fr: "GymZ, application mobile de gestion de salle de sport",
+      en: "GymZ, a mobile app for managing gyms",
+    },
+    context: {
+      fr: "Stage full stack et IA, 9antra.tn – The Bridge, Sousse, Tunisie · juillet 2025 – août 2025",
+      en: "Full-stack and AI internship, 9antra.tn – The Bridge, Sousse, Tunisia · July 2025 – August 2025",
+    },
+    stack: ["Deep Learning", "Java", "Spring Boot", "Spring Data JPA", "Flutter", "REST API", "MySQL"],
+    summary: {
+      fr: "Application mobile de gestion de salle de sport : cours, coachs et programmes d’entraînement.",
+      en: "A mobile app for managing gyms: classes, trainers and workout plans.",
+    },
+    points: [
+      {
+        fr: "Conception d’une application mobile de gestion de salle de sport, avec des fonctionnalités intelligentes et des outils de gestion avancée",
+        en: "Designed a mobile app for managing gyms, with smart features and advanced management tools",
+      },
+      {
+        fr: "API REST Spring Boot reliée à une base MySQL : comptes, cours, réservations de coachs, programmes et notifications (c’est la partie publiée sur GitHub)",
+        en: "Spring Boot REST API backed by MySQL: accounts, classes, trainer bookings, workout plans and notifications (this is the part published on GitHub)",
+      },
+    ],
+    github: "https://github.com/TheMassous/springboot-gymapp-crm-system",
+    demo: "",
+    details: {
+      problem: {
+        fr: "Une salle de sport doit gérer ses membres, ses cours et ses coachs. L’application réunit tout cela, avec trois rôles : membre, coach et administrateur.",
+        en: "A gym has to manage its members, classes and trainers. The app brings all of that together, with three roles: member, trainer and admin.",
+      },
+      role: { fr: "", en: "" },
+      steps: [
+        {
+          fr: "Le membre crée son compte avec une photo. Son mot de passe est haché avec BCrypt.",
+          en: "Members create an account with a photo. Their password is hashed with BCrypt.",
+        },
+        {
+          fr: "Il s’inscrit à un cours et reçoit une notification avec l’horaire.",
+          en: "They sign up for a class and get a notification with the time.",
+        },
+        {
+          fr: "Il demande une séance avec un coach, qui accepte la réservation.",
+          en: "They request a session with a trainer, who accepts the booking.",
+        },
+        {
+          fr: "Il compose son programme jour par jour, avec des exercices classés par groupe musculaire.",
+          en: "They build their plan day by day, with exercises sorted by muscle group.",
+        },
+      ],
+      challenge: { fr: "", en: "" },
+      results: [],
+      screenshots: [],
+    },
+  },
+  {
+    id: "chestxpert",
+    name: "ChestXpert",
+    title: {
+      fr: "ChestXpert, système d’IA pour le triage radiologique",
+      en: "ChestXpert, an AI system for radiology triage",
+    },
+    context: {
+      fr: "Projet IA et imagerie médicale · décembre 2025",
+      en: "AI and medical imaging project · December 2025",
+    },
+    stack: ["PyTorch", "Vision Transformer", "Hugging Face", "BioGPT", "FastAPI", "React.js", "SQLite", "Tailwind CSS"],
+    summary: {
+      fr: "Triage de radiographies thoraciques : détection de la pneumonie, carte d’attention et rapport PDF.",
+      en: "Chest X-ray triage: pneumonia detection, an attention map and a PDF report.",
+    },
+    points: [
+      {
+        fr: "Application web de triage de radiographies thoraciques, avec détection de la pneumonie par un Vision Transformer préentraîné",
+        en: "Web app that triages chest X-rays and detects pneumonia with a pretrained Vision Transformer",
+      },
+      {
+        fr: "Carte d’attention superposée à la radio, pour voir les zones que le modèle a regardées",
+        en: "Attention map laid over the X-ray, to show which areas the model looked at",
+      },
+      {
+        fr: "Rapport PDF généré en local, en partie rédigé par le modèle de langage médical BioGPT",
+        en: "PDF report generated locally, partly written by the medical language model BioGPT",
+      },
+    ],
+    github: "https://github.com/TheMassous/ChestXpert",
+    demo: "",
+    details: {
+      problem: {
+        fr: "Quand les radios s’accumulent, les cas urgents doivent passer en premier. ChestXpert propose un ordre de priorité, et le radiologue garde la décision finale. C’est un projet éducatif, pas un dispositif médical.",
+        en: "When X-rays pile up, urgent cases should come first. ChestXpert suggests a priority order, and the radiologist makes the final call. It is an educational project, not a medical device.",
+      },
+      role: { fr: "", en: "" },
+      steps: [
+        {
+          fr: "L’utilisateur se connecte, choisit un patient et envoie une radio.",
+          en: "The user logs in, picks a patient and uploads an X-ray.",
+        },
+        {
+          fr: "Le modèle classe l’image, « normale » ou « pneumonie », avec un score de confiance.",
+          en: "The model labels the image “normal” or “pneumonia,” with a confidence score.",
+        },
+        {
+          fr: "Une carte d’attention est superposée à la radio.",
+          en: "An attention map is laid over the X-ray.",
+        },
+        {
+          fr: "Le cas est classé critique (pneumonie, confiance de plus de 70 %), urgent ou normal, et le tableau de bord affiche les plus graves en premier.",
+          en: "The case is marked critical (pneumonia, confidence above 70%), urgent or normal, and the dashboard shows the most serious ones first.",
+        },
+        {
+          fr: "Le radiologue valide ou rejette le résultat, puis peut générer le rapport PDF.",
+          en: "The radiologist approves or rejects the result, and can then generate the PDF report.",
+        },
+      ],
+      challenge: { fr: "", en: "" },
+      // { value: "", label: { fr: "", en: "" } },
+      results: [],
+      // { src: "/projects/chestxpert/accueil.webp", width: 1600, height: 900, alt: { fr: "", en: "" } },
+      screenshots: [],
+    },
+  },
+  {
+    id: "twitter",
+    name: { fr: "Analyse de sentiments Twitter", en: "Twitter sentiment analysis" },
+    title: { fr: "Analyse de sentiments Twitter", en: "Twitter sentiment analysis" },
+    context: {
+      fr: "Projet big data et IA · décembre 2025",
+      en: "Big data and AI project · December 2025",
+    },
+    stack: ["Apache Spark", "Spark MLlib", "TF-IDF", "Word2Vec", "scikit-learn", "Flask", "Docker"],
+    summary: {
+      fr: "Plus de 27 000 tweets classés en positif, neutre ou négatif avec Spark, et une API Flask.",
+      en: "Over 27,000 tweets sorted into positive, neutral or negative with Spark, plus a Flask API.",
+    },
+    points: [
+      {
+        fr: "Pipeline Spark pour le prétraitement, la tokenisation et la vectorisation TF-IDF, puis comparaison d’une régression logistique et d’un modèle Naive Bayes",
+        en: "Spark pipeline for preprocessing, tokenization and TF-IDF vectorization, then a comparison of logistic regression and Naive Bayes",
+      },
+      {
+        fr: "API REST Flask pour la prédiction en temps réel, avec un second modèle (Word2Vec et Random Forest), une interface web et un déploiement avec Docker",
+        en: "Flask REST API for real-time predictions, with a second model (Word2Vec and Random Forest), a web interface and a Docker deployment",
+      },
+    ],
+    github: "https://github.com/TheMassous/Tweet-Sentiment-Analyzer",
+    demo: "",
+    details: {
+      problem: {
+        fr: "Les réseaux sociaux produisent chaque jour des millions de messages, impossibles à lire un par un. Le but est de reconnaître automatiquement si un tweet en anglais est positif, neutre ou négatif.",
+        en: "Social networks produce millions of messages a day, far too many to read one by one. The goal is to tell automatically whether an English tweet is positive, neutral or negative.",
+      },
+      role: { fr: "", en: "" },
+      steps: [
+        {
+          fr: "Spark nettoie les tweets : liens, mentions, hashtags, chiffres et ponctuation sont retirés.",
+          en: "Spark cleans the tweets by removing links, mentions, hashtags, numbers and punctuation.",
+        },
+        {
+          fr: "Le texte est découpé en mots, sans les mots vides, puis transformé en vecteurs TF-IDF.",
+          en: "The text is split into words, without stop words, then turned into TF-IDF vectors.",
+        },
+        {
+          fr: "Deux modèles sont entraînés sur 80 % des tweets et testés sur les 20 % restants.",
+          en: "Two models are trained on 80% of the tweets and tested on the other 20%.",
+        },
+        {
+          fr: "Une validation croisée règle le meilleur des deux, la régression logistique.",
+          en: "Cross-validation tunes the better one, logistic regression.",
+        },
+        {
+          fr: "Dans l’interface web, on écrit un tweet et l’API renvoie le sentiment avec la probabilité de chaque classe.",
+          en: "In the web interface, you type a tweet and the API returns its sentiment, with a probability for each class.",
+        },
+      ],
+      challenge: { fr: "", en: "" },
+      // From spark-notebooks/02_classification.ipynb. Always answering "neutral" would give 2,282 / 5,465 = 42%.
+      results: [
+        { value: { fr: "27 472", en: "27,472" }, label: { fr: "tweets analysés", en: "tweets analyzed" } },
+        {
+          value: { fr: "60 %", en: "60%" },
+          label: {
+            fr: "de bonnes réponses sur trois classes (42 % en répondant toujours « neutre »)",
+            en: "correct across three classes (42% by always answering “neutral”)",
+          },
+        },
+      ],
+      screenshots: [
+        {
+          src: "/projects/twitter/mots-positifs.webp",
+          width: 1181,
+          height: 610,
+          alt: { fr: "Les mots les plus fréquents des tweets positifs", en: "The most frequent words in positive tweets" },
+        },
+        {
+          src: "/projects/twitter/mots-negatifs.webp",
+          width: 1181,
+          height: 610,
+          alt: { fr: "Les mots les plus fréquents des tweets négatifs", en: "The most frequent words in negative tweets" },
+        },
+      ],
+    },
+  },
+  {
+    id: "teachini",
+    name: "Teachini",
+    title: {
+      fr: "Teachini, assistant d’apprentissage par IA",
+      en: "Teachini, an AI study assistant",
+    },
+    award: { fr: "2e place au Hackwarts 2.0", en: "2nd place at Hackwarts 2.0" },
+    stack: ["OpenAI API"],
+    summary: {
+      fr: "Des explications et des quiz personnalisés pour les étudiants.",
+      en: "Personalized explanations and quizzes for students.",
+    },
+    points: [
+      {
+        fr: "Application web qui génère des explications et des quiz personnalisés pour les étudiants grâce à l’API OpenAI",
+        en: "Web app that uses the OpenAI API to generate personalized explanations and quizzes for students",
+      },
+    ],
+    github: "",
+    demo: "",
+    details: {
+      problem: { fr: "", en: "" },
+      role: { fr: "", en: "" },
+      steps: [],
+      challenge: { fr: "", en: "" },
+      results: [],
+      screenshots: [],
+    },
+  },
+  {
+    id: "english",
+    name: { fr: "Apprentissage de l’anglais", en: "English-learning site" },
+    title: {
+      fr: "Site d’apprentissage de l’anglais avec l’IA",
+      en: "AI-powered website for learning English",
+    },
+    award: { fr: "4e place au Coding Moon Challenge", en: "4th place at the Coding Moon Challenge" },
+    stack: ["React.js", "FastAPI", "Figma"],
+    summary: {
+      fr: "Un site pour apprendre l’anglais aux enfants, avec trois modèles d’IA.",
+      en: "A website that teaches children English, with three AI models.",
+    },
+    points: [
+      {
+        fr: "Site web qui apprend l’anglais aux enfants et intègre trois modèles d’IA pour personnaliser l’apprentissage",
+        en: "Website that teaches children English, using three AI models to personalize learning",
+      },
+    ],
+    github: "",
+    demo: "",
+    details: {
+      problem: { fr: "", en: "" },
+      role: { fr: "", en: "" },
+      steps: [],
+      challenge: { fr: "", en: "" },
+      results: [],
+      screenshots: [],
+    },
+  },
+];
+
+export interface Education {
+  title: Localized;
+  school: string;
+  period: Localized;
+  notes: Localized[];
+}
+
+export const education: Education[] = [
+  {
+    title: {
+      fr: "Cycle ingénieur, spécialité informatique",
+      en: "Engineering degree in computer science",
+    },
+    school: "École d’Ingénieurs du Littoral Côte d’Opale (EILCO), Calais",
+    period: { fr: "septembre 2026 – aujourd’hui", en: "September 2026 – present" },
+    notes: [
+      {
+        fr: "Génie logiciel, data science, big data et intelligence artificielle",
+        en: "Software engineering, data science, big data and artificial intelligence",
+      },
+    ],
+  },
+  {
+    title: {
+      fr: "Licence en sciences de l’informatique, génie logiciel",
+      en: "Bachelor’s degree in computer science (software engineering)",
+    },
+    school: "Institut Supérieur des Sciences Appliquées et de Technologie de Sousse (ISSAT Sousse)",
+    period: { fr: "septembre 2023 – juin 2026", en: "September 2023 – June 2026" },
+    notes: [
+      {
+        fr: "Algorithmique, structures de données, développement web et mobile, ingénierie logicielle, IA et apprentissage automatique, bases de données, méthodes agiles",
+        en: "Algorithms, data structures, web and mobile development, software engineering, AI and machine learning, databases, agile methods",
+      },
+    ],
+  },
+  {
+    title: {
+      fr: "Baccalauréat en sciences de l’informatique",
+      en: "High school diploma (baccalauréat) in computer science",
+    },
+    school: "Lycée Secondaire Bekalta, Monastir",
+    period: { fr: "septembre 2022 – juin 2023", en: "September 2022 – June 2023" },
+    notes: [
+      { fr: "Moyenne de 16,71, mention très bien", en: "Graduated with highest honors (16.71/20)" },
+    ],
+  },
+];
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  url?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    name: "Hackwarts 2.0: The Chamber Code",
+    issuer: "Google Developer Groups",
+    url: "https://drive.google.com/file/d/1ZAHrS4icXZyVsg4cBcyBPpFdBrd2nKTW/view?usp=sharing",
+  },
+  {
+    name: "Choufli Hal Bootcamp 2.0",
+    issuer: "Google Developer Groups",
+    url: "https://drive.google.com/file/d/1QlyI66JRnC-Xt2-FCmcNr8go4h_oOFp_/view?usp=sharing",
+  },
+  {
+    name: "Building LLM Applications With Prompt Engineering",
+    issuer: "Nvidia DL",
+    url: "https://learn.nvidia.com/certificates?id=SEHnW4EgQCqW42xfSxopcg",
+  },
+  {
+    name: "Back End Web Development with Spring Boot",
+    issuer: "9antra.tn – The Bridge",
+    url: "https://drive.google.com/file/d/1p3YDtAhYOcTGy7zelqfPt6xtaon4IIxC/view?usp=sharing",
+  },
+];
+
+export const languages: { name: Localized; level: Localized }[] = [
+  { name: { fr: "Français", en: "French" }, level: { fr: "B2 avancé (TCF)", en: "Advanced B2 (TCF)" } },
+  { name: { fr: "Anglais", en: "English" }, level: { fr: "IELTS 7.5", en: "IELTS 7.5" } },
+  { name: { fr: "Arabe", en: "Arabic" }, level: { fr: "Langue maternelle", en: "Native" } },
+];
+
+export const skills: { name: Localized; items: string[] }[] = [
+  { name: { fr: "Langages", en: "Languages" }, items: ["Dart", "Java", "JS", "C", "SQL", "Python"] },
+  {
+    name: { fr: "IA / ML", en: "AI / ML" },
+    items: ["RAG", "LangChain", "Pandas", "NumPy", "Scikit-learn", "LLMs", "Hugging Face", "Transformers"],
+  },
+  { name: { fr: "Bases de données", en: "Databases" }, items: ["MySQL", "PostgreSQL", "MongoDB"] },
+  {
+    name: { fr: "Outils et méthodes", en: "Tools and methods" },
+    items: ["Git", "Postman", "Docker", "Agile", "Scrum"],
+  },
+];
+
+/**
+ * The scroll story above the desk. `today` is what Adem says at his desk.
+ * French and English are written separately on purpose: do not translate one from the other.
+ */
+export const story = {
+  computer: {
+    fr: "À six ans, je découvrais l’ordinateur. Depuis, impossible de m’en décrocher.",
+    en: "I got my hands on a computer at six, and I’ve been hooked ever since.",
+  },
+  ball: {
+    fr: "Et quand je lâchais l’écran, c’était pour aller taper dans le ballon.",
+    en: "And when I wasn’t glued to the screen, I was out kicking a ball around.",
+  },
+  website: {
+    fr: "À dix ans, j’ai réuni mes deux passions en créant mon propre site de matchs en direct.",
+    en: "At ten, I brought the two together and built my own website for live football.",
+  },
+  road: {
+    fr: "De Monastir, cap sur Sousse, puis direction la France, Calais, de l’autre côté de la Méditerranée.",
+    en: "From Monastir, life took me to Sousse, then all the way to France, Calais.",
+  },
+  today: {
+    fr: "Aujourd’hui, je suis élève ingénieur, spécialisé en IA et data. Allez-y, faites comme chez vous !",
+    en: "These days, I’m an engineering student specializing in AI and data. Go on, have a look around!",
+  },
+} satisfies Record<string, Localized>;
+
+/** The match on the website in the story. The teams are fictional. */
+export const match = {
+  title: { fr: "Match en direct", en: "Live match" },
+  live: { fr: "Direct", en: "Live" },
+  home: "AS Comète",
+  away: "FC Lune",
+  goal: { fr: "BUT !", en: "GOAL!" },
+  events: [
+    { fr: "23’ But de l’AS Comète", en: "23’ Goal for AS Comète" },
+    { fr: "61’ But du FC Lune", en: "61’ Goal for FC Lune" },
+  ],
+  winner: { fr: "88’ But de l’AS Comète", en: "88’ Goal for AS Comète" },
+} satisfies Record<string, string | Localized | Localized[]>;
+
+/** Interface text. */
+export const ui = {
+  deskLabel: { fr: "Bureau interactif", en: "Interactive desk" },
+  storyLabel: { fr: "Mon histoire", en: "My story" },
+  skipStory: { fr: "Passer l’histoire", en: "Skip story" },
+  scroll: { fr: "Faites défiler", en: "Scroll down" },
+  language: { fr: "Langue", en: "Language" },
+  viewAll: { fr: "Voir tous les projets", en: "View all projects" },
+  allTitle: { fr: "Tous les projets", en: "All projects" },
+  close: { fr: "Fermer", en: "Close" },
+  stack: { fr: "Technologies", en: "Technologies" },
+  github: { fr: "Voir le code sur GitHub", en: "View code on GitHub" },
+  demo: { fr: "Voir la démo", en: "View demo" },
+  backToDesk: { fr: "Retour au bureau", en: "Back to the desk" },
+  details: { fr: "Voir les détails", en: "View details" },
+  otherProjects: { fr: "Autres projets", en: "Other projects" },
+  previous: { fr: "Projet précédent", en: "Previous project" },
+  next: { fr: "Projet suivant", en: "Next project" },
+  problem: { fr: "Le problème", en: "The problem" },
+  role: { fr: "Mon rôle", en: "My role" },
+  steps: { fr: "Comment ça marche", en: "How it works" },
+  challenge: { fr: "Le plus difficile", en: "The hardest part" },
+  results: { fr: "Résultats", en: "Results" },
+  screenshots: { fr: "En images", en: "Screenshots" },
+  frameName: { fr: "Formation et compétences", en: "Education and skills" },
+  education: { fr: "Formation", en: "Education" },
+  certifications: { fr: "Certifications", en: "Certifications" },
+  languages: { fr: "Langues", en: "Languages" },
+  skills: { fr: "Compétences techniques", en: "Technical skills" },
+  contact: { fr: "Contact", en: "Contact" },
+  email: { fr: "E-mail", en: "Email" },
+  downloadCv: { fr: "Télécharger mon CV (PDF)", en: "Download my résumé (PDF, in French)" },
+  lampOff: { fr: "Éteindre la lampe", en: "Turn off the lamp" },
+  lampOn: { fr: "Allumer la lampe", en: "Turn on the lamp" },
+  replay: { fr: "Revoir mon histoire", en: "Replay my story" },
+} satisfies Record<string, Localized>;
+
+/** Title of the browser tab. */
+export const pageTitle: Localized = {
+  fr: `${profile.name} | ${profile.role.fr}`,
+  en: `${profile.name} | Engineering student in computer science, data and AI (EILCO)`,
+};
+
+export function text(value: string | Localized, locale: Locale): string {
+  return typeof value === "string" ? value : value[locale];
+}

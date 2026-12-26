@@ -1,0 +1,93 @@
+"use client";
+
+import { useMotionValue, useTransform } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Desk } from "@/components/desk";
+import { Story, storyVars } from "@/components/story/Story";
+import { T } from "@/components/story/timeline";
+import storyStyles from "@/components/story/story.module.css";
+import { projectInLink } from "@/components/projects/links";
+import { story } from "@/content/portfolio";
+import { useLocale } from "@/lib/locale";
+
+const findFootball = () => document.querySelector('#desk [data-object="football"]');
+
+/** The story, then the desk it lands on. */
+export function Experience() {
+  const locale = useLocale();
+  const landing = useRef<HTMLDivElement>(null);
+  const skipButton = useRef<HTMLButtonElement>(null);
+  const progress = useMotionValue(0);
+  const arrival = useTransform(progress, (v) => v - T.fall[1]);
+  const [arrived, setArrived] = useState(false);
+  const [skipped, setSkipped] = useState(false);
+
+  // The desk takes over once every object is in place, just before the end of the page.
+  useEffect(() => {
+    const check = () => {
+      const el = landing.current;
+      if (!el) return;
+      const left = el.getBoundingClientRect().bottom - window.innerHeight;
+      setArrived(left <= (T.end - T.ready) * window.innerHeight + 1);
+      if (left > window.innerHeight * 2) setSkipped(false);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  const goToDesk = useCallback(() => {
+    const el = landing.current;
+    if (!el) return;
+    const bottom = el.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: bottom - window.innerHeight, behavior: "instant" });
+  }, []);
+
+  const skip = useCallback(() => {
+    setSkipped(true);
+    goToDesk();
+    document.getElementById("desk")?.focus({ preventScroll: true });
+  }, [goToDesk]);
+
+  // A link to a project goes straight to the desk, which opens it.
+  useEffect(() => {
+    if (!projectInLink()) return;
+    const frame = requestAnimationFrame(skip);
+    return () => cancelAnimationFrame(frame);
+  }, [skip]);
+
+  const replay = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    // Once the story is no longer inert.
+    requestAnimationFrame(() => requestAnimationFrame(() => skipButton.current?.focus({ preventScroll: true })));
+  }, []);
+
+  return (
+    <div style={storyVars}>
+      <Story onSkip={skip} skipRef={skipButton} landingTarget={findFootball} over={arrived} progress={progress} />
+      <div
+        ref={landing}
+        className={storyStyles.landing}
+        // Tabbing into the desk while the story still covers it: go there.
+        // Not when the desk itself gets the focus, from a click on the story.
+        onFocus={(event) => {
+          if (!arrived && event.target.id !== "desk") goToDesk();
+        }}
+      >
+        <div>
+          <Desk
+            active={arrived}
+            arrival={arrival}
+            greeting={skipped ? undefined : story.today[locale]}
+            onReplayStory={replay}
+            priority={false}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

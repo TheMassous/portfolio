@@ -1,0 +1,261 @@
+/* Heights: `end` + 1 and `desk` in timeline.ts, passed as --end and --desk. */
+.track {
+  position: relative;
+  z-index: 10;
+  height: calc((var(--end) + 1) * 100svh);
+  pointer-events: none;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* The desk waits underneath the last part of the track, pinned like the stage. */
+.landing {
+  position: relative;
+  margin-top: calc((var(--end) - var(--desk) + 1) * -100svh);
+  height: calc((var(--end) - var(--desk) + 1) * 100svh);
+}
+.landing > * {
+  position: sticky;
+  top: 0;
+}
+
+.crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+/* Covers the crop, but on very wide screens keeps enough height to show everyone. */
+.frame {
+  --fw: min(max(100cqw, 177.78cqh), 240cqh);
+  position: absolute;
+  width: var(--fw);
+  height: calc(var(--fw) * 9 / 16);
+  left: calc((100cqw - var(--fw)) * var(--fx));
+  top: calc((100cqh - var(--fw) * 9 / 16) * var(--fy));
+}
+@media (min-aspect-ratio: 12 / 5) {
+  .frame {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+}
+
+/* The road picture is 3600x900. Portrait screens also show what is above and below it. */
+.road {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  aspect-ratio: 4 / 1;
+}
+/* The flags wave from their pole. */
+.flag {
+  transform-origin: 0 0;
+  animation: wave 2.6s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from { transform: skewY(-3deg) scaleX(1); }
+  to { transform: skewY(4deg) scaleX(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flag {
+    animation: none;
+  }
+}
+.ballBox {
+  position: absolute;
+  left: var(--landscape-left);
+  top: var(--landscape-top);
+  width: var(--landscape-width);
+  aspect-ratio: 1;
+}
+
+.caption {
+  position: absolute;
+  top: 5.25rem;
+  left: 1.5rem;
+  max-width: min(31rem, 37vw);
+}
+
+/* The light of the screen on the room: strongest in front of the monitor, where the boy is. */
+.roomLight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(38% 60% at 56% 50%, rgb(150 235 240 / 0.34), transparent),
+    radial-gradient(75% 95% at 52% 52%, rgb(110 190 225 / 0.28), transparent);
+  mix-blend-mode: screen;
+}
+.screenHalo {
+  position: absolute;
+  left: 66.2%;
+  top: 49%;
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(200 255 255 / 0.55), rgb(150 235 240 / 0.18) 50%, transparent);
+  mix-blend-mode: screen;
+}
+
+/* The sky of the pitch, around the walls and the head: the plane comes out from behind the house, then passes behind the boy. In % of the picture. */
+.sky {
+  --across: 77%;
+  --up: -10.8%;
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 41%, 78% 38%, 76.3% 31%, 76.9% 25%, 76.2% 21.3%, 73.5% 18.8%, 71% 20%, 70.1% 24%, 70.3% 29%, 71% 33%, 67% 39%, 58% 41%, 57% 33.5%, 48.2% 32.5%, 48.2% 15.3%, 32.5% 10.7%, 22% 15.5%, 0 10%);
+}
+.skyPlane {
+  position: absolute;
+  left: 24%;
+  top: 21.1%;
+  width: 24%;
+  overflow: visible;
+  transform-origin: 80% 53%;
+  rotate: -4.5deg;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--glass);
+}
+
+.ballShadow {
+  position: absolute;
+  left: -32%;
+  top: 74%;
+  width: 135%;
+  height: 40%;
+  background: radial-gradient(closest-side, rgb(60 28 8 / 0.7), rgb(60 28 8 / 0.32) 55%, transparent);
+}
+
+.scrollHint {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (orientation: portrait) {
+  /* The 9:16 pictures cover the screen, and stand on its bottom edge. */
+  .frame {
+    --fw: max(100cqw, 56.25cqh);
+    height: calc(var(--fw) * 16 / 9);
+    left: calc((100cqw - var(--fw)) * var(--tall-fx));
+    top: auto;
+    bottom: 0;
+  }
+  .caption {
+    top: max(4.75rem, 12svh);
+    left: 1rem;
+    right: 1rem;
+    max-width: 34rem;
+  }
+  .ballBox {
+    left: var(--portrait-left);
+    top: var(--portrait-top);
+    width: var(--portrait-width);
+  }
+  .sky {
+    --across: 160%;
+    --up: -12.6%;
+    clip-path: none;
+  }
+  .glass {
+    clip-path: var(--tall-glass);
+  }
+  .skyPlane {
+    left: -60%;
+    top: 36.2%;
+    width: 59%;
+    rotate: -8deg;
+  }
+  .roomLight {
+    background:
+      radial-gradient(58% 28% at 48% 63%, rgb(150 235 240 / 0.34), transparent),
+      radial-gradient(110% 48% at 48% 66%, rgb(110 190 225 / 0.28), transparent);
+  }
+  .screenHalo {
+    left: 67%;
+    top: 62.7%;
+    width: 40%;
+  }
+  /* PORTRAIT_ROAD in road.ts: 312 units above, 1400 in all. */
+  .road {
+    top: calc(312 / 1400 * 100%);
+    height: calc(900 / 1400 * 100%);
+  }
+  .road svg,
+  .stillRoadArt svg {
+    overflow: visible;
+  }
+}
+/* Beside the boy rather than above him, on almost square screens. */
+@media (orientation: portrait) and (min-width: 600px) {
+  .caption {
+    max-width: min(34rem, 62vw);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .caption {
+    top: 3.5rem;
+    left: 0.5rem;
+    max-width: 31vw;
+  }
+  .caption p {
+    font-size: 1rem;
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+/* Reduced motion: still scenes one after the other, then the desk. */
+.stills {
+  display: none;
+}
+.still {
+  position: relative;
+  height: 100svh;
+}
+@media (orientation: portrait) {
+  .stillRoad {
+    position: relative;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+  }
+  .stillRoadCaption {
+    position: absolute;
+    z-index: 1;
+    top: max(4.75rem, 12svh);
+    left: 1rem;
+    right: 1rem;
+    max-width: 34rem;
+  }
+  /* The end of the road, with the ball where the animated one stops. */
+  .stillRoadArt {
+    --unit: calc(100svh / var(--units));
+    position: absolute;
+    margin: 0;
+    top: calc(312 * var(--unit));
+    left: calc(-1 * min(var(--end) * var(--unit) - 42vw, 3600 * var(--unit) - 100vw));
+    width: calc(3600 * var(--unit));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    display: none;
+  }
+  .stills {
+    display: block;
+  }
+  .landing {
+    margin-top: 0;
+    height: auto;
+  }
+}

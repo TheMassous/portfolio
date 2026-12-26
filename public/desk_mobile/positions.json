@@ -1,0 +1,68 @@
+{
+ "image": [
+  756,
+  1344
+ ],
+ "layers": {
+  "xray": {
+   "left": 78.704,
+   "top": 19.792,
+   "width": 19.18,
+   "height": 11.756
+  },
+  "frame": {
+   "left": 34.788,
+   "top": 43.824,
+   "width": 10.053,
+   "height": 6.027
+  },
+  "wizard-hat": {
+   "left": 45.635,
+   "top": 43.75,
+   "width": 14.286,
+   "height": 6.399
+  },
+  "bird": {
+   "left": 59.921,
+   "top": 45.759,
+   "width": 8.201,
+   "height": 4.092
+  },
+  "football": {
+   "left": 9.259,
+   "top": 64.435,
+   "width": 17.328,
+   "height": 9.747
+  },
+  "laptop": {
+   "left": 28.968,
+   "top": 54.092,
+   "width": 44.709,
+   "height": 20.164
+  },
+  "blocks": {
+   "left": 17.857,
+   "top": 75.223,
+   "width": 26.323,
+   "height": 7.515
+  },
+  "phone": {
+   "left": 68.783,
+   "top": 61.012,
+   "width": 15.741,
+   "height": 5.655
+  },
+  "dumbbell": {
+   "left": 75.926,
+   "top": 66.22,
+   "width": 18.783,
+   "height": 7.515
+  },
+  "envelope": {
+   "left": 55.291,
+   "top": 74.107,
+   "width": 26.72,
+   "height": 8.408
+  }
+ }
+}

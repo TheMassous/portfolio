@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Phones held sideways and other very low windows. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 600px));
+
+@theme {
+  --color-night: #0b1730;
+  --color-night-soft: #1a2c52;
+  --color-paper: #f7ecd7;
+  --color-ink: #1e1a24;
+  --color-ember: #9c3f14;
+  --color-glow: #ffc46e;
+}
+
+@theme inline {
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-paper);
+}
+
+/* The page behind an open panel does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
