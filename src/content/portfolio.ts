@@ -88,7 +88,7 @@ export const projects: Project[] = [
       fr: "Vermeg, Tunis, Tunisie · février 2026 – mai 2026",
       en: "Vermeg, Tunis, Tunisia · February 2026 – May 2026",
     },
-    stack: ["Java 21", "Spring Boot", "React.js", "FastAPI", "PostgreSQL", "LLM (Qwen2.5)", "RAG", "scikit-learn", "Jira API", "Docker"],
+    stack: ["Java 21", "Spring Boot", "React.js", "FastAPI", "PostgreSQL", "LLM (Qwen2.5)", "RAG", "Hugging Face Transformers", "scikit-learn", "Jira API", "Docker"],
     summary: {
       fr: "SmartPack : une plateforme qui prépare les livraisons, les simule et propose des corrections par IA.",
       en: "SmartPack: a platform that builds deliveries, simulates them and suggests AI fixes.",
@@ -111,10 +111,13 @@ export const projects: Project[] = [
     demo: "",
     details: {
       problem: {
-        fr: "Une livraison rassemble des scripts SQL et des fichiers de configuration issus de plusieurs tickets Jira. Un fichier invalide, manquant ou chargé avant celui dont il dépend suffit à faire échouer la simulation.",
-        en: "A delivery brings together SQL scripts and configuration files from several Jira tickets. One file that is invalid, missing or loaded before the file it depends on is enough to make the simulation fail.",
+        fr: "Une livraison rassemble des scripts SQL et des fichiers de configuration issus de plusieurs tickets Jira. Un fichier invalide, manquant ou chargé avant celui dont il dépend suffit à faire échouer la simulation. À la main, préparer une release de 50 à 100 fichiers prenait 2 à 3 jours.",
+        en: "A delivery brings together SQL scripts and configuration files from several Jira tickets. One file that is invalid, missing or loaded before the file it depends on is enough to make the simulation fail. By hand, preparing a release of 50 to 100 files took 2 to 3 days.",
       },
-      role: { fr: "", en: "" },
+      role: {
+        fr: "J’ai conçu et développé la plateforme seul, pour mon projet de fin d’études de licence. Chez Vermeg, la personne qui m’encadrait me fournissait les données et les informations nécessaires.",
+        en: "I designed and built the platform on my own, as the final project of my bachelor’s degree. My supervisor at Vermeg gave me the data and information I needed.",
+      },
       steps: [
         {
           fr: "Les tickets et les releases sont synchronisés avec Jira toutes les dix minutes.",
@@ -137,9 +140,43 @@ export const projects: Project[] = [
           en: "For each error, the assistant looks up similar files, explains the cause and suggests a fix. A developer reviews it, edits it if needed and applies it as a new version.",
         },
       ],
-      challenge: { fr: "", en: "" },
-      results: [],
-      screenshots: [],
+      challenge: {
+        fr: "Obtenir des réponses fiables d’un petit modèle de langage, avec peu de ressources. J’ai choisi Qwen2.5-3B, compressé en 4 bits. Des règles vérifient d’abord les fichiers, puis le modèle répond dans un format imposé, contrôlé avant d’être utilisé. Il tourne dans son propre conteneur : s’il tombe en panne, le reste de la plateforme continue.",
+        en: "Getting reliable answers from a small language model with limited resources. I chose Qwen2.5-3B, compressed to 4 bits. Rules check the files first, then the model answers in a set format, which is validated before use. It runs in its own container: if it goes down, the rest of the platform keeps working.",
+      },
+      results: [
+        {
+          value: { fr: "30 min max", en: "30 min max" },
+          label: { fr: "pour préparer une release, contre 2 à 3 jours à la main", en: "to prepare a release, down from 2 to 3 days by hand" },
+        },
+        {
+          value: { fr: "Testée", en: "Tested" },
+          label: {
+            fr: "par plusieurs ingénieurs de Vermeg, qui y voient une bonne solution pour un futur proche",
+            en: "by several Vermeg engineers, who see it as a good solution for the near future",
+          },
+        },
+      ],
+      screenshots: [
+        {
+          src: "/projects/vermeg/diagnostic.webp",
+          width: 938,
+          height: 706,
+          alt: { fr: "Le diagnostic de l’IA : la cause de l’erreur, son explication et les fichiers sur lesquels elle s’appuie", en: "The AI diagnosis: the cause of the error, its explanation and the files it relies on" },
+        },
+        {
+          src: "/projects/vermeg/release.webp",
+          width: 1352,
+          height: 839,
+          alt: { fr: "Une release, avec ses tâches et son score de préparation", en: "A release, with its tasks and readiness score" },
+        },
+        {
+          src: "/projects/vermeg/livraison.webp",
+          width: 1157,
+          height: 868,
+          alt: { fr: "Une livraison générée : le manifeste, les notes de version et le package, avec leurs empreintes SHA-256", en: "A generated delivery: the manifest, release notes and package, with their SHA-256 checksums" },
+        },
+      ],
     },
   },
   {
