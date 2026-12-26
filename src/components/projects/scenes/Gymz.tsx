@@ -11,14 +11,13 @@ const BARS = [38, 62, 48, 80, 56, 92, 70];
 /** Two reps with the dumbbell, then the phone comes up and the app opens. The app is only sketched. */
 function Gymz(props: SceneProps) {
   const clock = useClock(props, 0.5);
-  const phoneFirst = props.object === "phone";
   const reps = (t: number) => Math.abs(Math.sin(2 * Math.PI * part(t, [0.5, 1.15])));
   return (
-    <Stage {...props} region={gymz.region(props.object) as Region}>
+    <Stage {...props} region={DUMBBELL}>
       <Part
         clock={clock}
         at={PHONE}
-        pose={(t) => (phoneFirst ? {} : { y: 130 * (1 - spring(part(t, [1, 1.4]))), opacity: part(t, [1, 1.04]) })}
+        pose={(t) => ({ y: 130 * (1 - spring(part(t, [1, 1.4]))), opacity: part(t, [1, 1.04]) })}
       >
         <PhoneArt />
         <Part clock={clock} at={[5.3, 2.7, 89.4, 94.6]} className={styles.app} pose={(t) => ({ opacity: part(t, [1.3, 1.4]) })}>
@@ -57,11 +56,7 @@ function Gymz(props: SceneProps) {
       <Part
         clock={clock}
         at={DUMBBELL}
-        pose={(t) => ({
-          y: (phoneFirst ? 60 * (1 - ease(part(t, [0.35, 0.52]))) : 0) - 17 * reps(t),
-          rotate: -9 - 7 * reps(t),
-          opacity: phoneFirst ? part(t, [0.35, 0.4]) : 1,
-        })}
+        pose={(t) => ({ y: -17 * reps(t), rotate: -9 - 7 * reps(t) })}
       >
         <DumbbellArt />
       </Part>
@@ -74,6 +69,6 @@ export const gymz: Scene = {
   aspect: 0.8,
   night: "#170d0b",
   halo: "240 120 70",
-  region: (object) => (object === "phone" ? PHONE : DUMBBELL),
+  region: () => DUMBBELL,
   times: { fly: [0, 0.5], light: [0.42, 0.7], settle: [1.7, 2.15], text: [1.85, 2.25], end: 2.25 },
 };

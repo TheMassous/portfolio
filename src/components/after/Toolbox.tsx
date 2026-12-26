@@ -1,17 +1,24 @@
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { after, skills, type Locale } from "@/content/portfolio";
+import { after, projects, skills, text, type Locale } from "@/content/portfolio";
+import { projectsUsing } from "@/lib/ask";
 import styles from "./after.module.css";
 
 const COLORS = ["#ffc46e", "#a9d3e6", "#f4a582", "#b7d8b0"];
+
+/** The projects each tool was used in, for those that were. */
+const uses = new Map(skills.flatMap(({ items }) => items.map((skill) => [skill, projectsUsing(skill)] as const)));
 
 /** The skills jump out of the toolbox, each to its place. A tap on the box plays it again. */
 export function Toolbox({ locale }: { locale: Locale }) {
   const section = useRef<HTMLElement>(null);
   const box = useRef<HTMLButtonElement>(null);
-  const seen = useInView(section, { once: true, amount: 0.35 });
+  const seen = useInView(box, { once: true, amount: 0.6 });
   const still = useReducedMotion();
   const [packed, setPacked] = useState(true);
+  /** The tool being looked at, with the mouse or the keyboard, or after a tap. */
+  const [chosen, setChosen] = useState<string>();
+  const used = (chosen && uses.get(chosen)) || [];
   const running = useRef<ReturnType<typeof animate>[]>([]);
 
   const unpack = useCallback(() => {
@@ -71,16 +78,52 @@ export function Toolbox({ locale }: { locale: Locale }) {
                 <dt className="text-lg font-bold">{name[locale]}</dt>
                 <dd className="mt-2">
                   <ul className="flex flex-wrap gap-2">
-                    {items.map((skill) => (
-                      <li key={skill} data-tool className={styles.tool} style={{ background: COLORS[group % COLORS.length] }}>
-                        {skill}
-                      </li>
-                    ))}
+                    {items.map((skill) => {
+                      const background = COLORS[group % COLORS.length];
+                      return (
+                        <li key={skill} data-tool>
+                          {uses.get(skill)?.length ? (
+                            <button
+                              type="button"
+                              aria-pressed={chosen === skill}
+                              aria-controls="used-in"
+                              onClick={() => setChosen(skill)}
+                              onPointerEnter={(event) => event.pointerType === "mouse" && setChosen(skill)}
+                              onFocus={() => setChosen(skill)}
+                              className={`${styles.tool} ${styles.useful}`}
+                              style={{ background }}
+                            >
+                              {skill}
+                            </button>
+                          ) : (
+                            <span className={styles.tool} style={{ background }}>
+                              {skill}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </dd>
               </div>
             ))}
           </dl>
+        </div>
+        <div id="used-in" className="mt-12 border-t-2 border-ink/20 pt-6">
+          <h3 className="text-lg font-bold">
+            {after.usedIn[locale]}
+            {chosen && <span className="text-ember"> · {chosen}</span>}
+          </h3>
+          <p className="mt-1">{after.toolHint[locale]}</p>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {projects.map(({ id, name }) => (
+              <li key={id}>
+                <a href={`#${id}`} data-lit={used.includes(id) || undefined} data-dim={(chosen && !used.includes(id)) || undefined} className={styles.usedIn}>
+                  {text(name, locale)}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

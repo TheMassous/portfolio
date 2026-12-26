@@ -1,8 +1,8 @@
-import { projects, ui, type Localized, type ProjectId } from "@/content/portfolio";
+import { assistant, projects, ui, type Localized, type ProjectId } from "@/content/portfolio";
 import type { ObjectId } from "./art";
 
 /** What a panel shows. */
-export type View = { kind: "about" } | { kind: "contact" } | { kind: "all" };
+export type View = { kind: "about" } | { kind: "contact" } | { kind: "all" } | { kind: "assistant" };
 export type Action = View | { kind: "project"; id: ProjectId } | { kind: "replay" };
 /** The page of a project, and the object it comes from. */
 export interface Page {
@@ -33,9 +33,9 @@ function project(id: ProjectId): Pick<SceneObject, "name" | "opens"> {
  * are close: the later one wins the tap. Positions come from positions.json.
  */
 export const objects: SceneObject[] = [
-  { id: "laptop", ...project("vermeg"), reaction: "glow" },
+  { id: "laptop", name: assistant.name, opens: { kind: "assistant" }, reaction: "glow" },
   { id: "dumbbell", ...project("gymz"), reaction: "lift" },
-  { id: "phone", ...project("gymz"), reaction: "lift" },
+  { id: "phone", ...project("vermeg"), reaction: "lift" },
   { id: "xray", ...project("chestxpert"), reaction: "glow" },
   { id: "frame", name: ui.frameName, opens: { kind: "about" }, reaction: "glow" },
   { id: "wizard-hat", ...project("teachini"), reaction: "lift" },

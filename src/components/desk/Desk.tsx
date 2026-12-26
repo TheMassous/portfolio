@@ -3,7 +3,7 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { after, profile, projects, story, text, ui, type ProjectId } from "@/content/portfolio";
+import { after, assistant, profile, projects, story, text, ui, type ProjectId } from "@/content/portfolio";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ProjectPage } from "@/components/projects/ProjectPage";
 import { projectInLink } from "@/components/projects/links";
@@ -18,6 +18,7 @@ import { PanelContent, viewTitle } from "./PanelContent";
 import { Room } from "./Room";
 import type { ObjectId } from "./art";
 import { objects, type Action, type Page, type View } from "./scene";
+import { LaptopScreen, PhoneScreen } from "./Screens";
 import { SpeechBubble } from "./SpeechBubble";
 import styles from "./desk.module.css";
 
@@ -213,6 +214,7 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
                 missing={away.includes(object.id)}
                 loading={priority ? "eager" : "lazy"}
                 active={tapped === object.id}
+                screen={active && (object.id === "laptop" ? <LaptopScreen text={assistant.screen[locale]} /> : object.id === "phone" && <PhoneScreen />)}
                 onSelect={(button, touch) => {
                   const direct = object.opens.kind === "replay" || object.opens.kind === "project";
                   if (touch && !direct) tap(object.id, object.opens, button);

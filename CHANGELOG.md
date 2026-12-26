@@ -5,6 +5,9 @@ To return to one, see [docs/going-back.md](docs/going-back.md).
 
 ## Next version
 
+- The laptop answers questions about the résumé and the projects, and quotes its sources.
+- The phone, with the logo on its screen, opens the Vermeg internship, and the dumbbell opens GymZ.
+- The tools of the toolbox show the projects they were used in. AI comes first in the skills and in the title.
 - Four sections under the desk: experience on a football pitch, skills in a toolbox, education as boarding passes, and contact at sunrise. With a menu.
 - Adem waves when the mouse is over him, and a click on him opens his LinkedIn page.
 
