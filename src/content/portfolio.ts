@@ -47,6 +47,8 @@ export interface ProjectExtras {
   challenge?: Localized;
   /** Real figures only, e.g. { value: "…", label: { fr: "…", en: "…" } }. */
   results?: { value: string | Localized; label: Localized }[];
+  /** A short silent clip, one file per language, with a still picture shown before it plays. `alt` is also the caption. */
+  clip?: { src: Localized; poster: Localized; width: number; height: number; alt: Localized };
   /** Files in public/projects/<project>/, with their size in px. `alt` is also the caption. */
   screenshots?: { src: string; width: number; height: number; alt: Localized }[];
 }
@@ -205,18 +207,25 @@ export const projects: Project[] = [
         en: "Spring Boot REST API backed by MySQL: accounts, classes, trainer bookings, workout plans and notifications (this is the part published on GitHub)",
       },
     ],
-    github: "https://github.com/TheMassous/springboot-gymapp-crm-system",
+    github: "https://github.com/TheMassous/GymZ",
     demo: "",
     details: {
       problem: {
-        fr: "Une salle de sport doit gérer ses membres, ses cours et ses coachs. L’application réunit tout cela, avec trois rôles : membre, coach et administrateur.",
-        en: "A gym has to manage its members, classes and trainers. The app brings all of that together, with three roles: member, trainer and admin.",
+        fr: "Dans une salle de sport, le contrôle des entrées, les cours, les coachs et les programmes sont souvent gérés avec plusieurs outils. GymZ réunit tout dans une seule application, avec trois rôles : membre, coach et administrateur.",
+        en: "Gyms often use several tools for entry checks, classes, trainers and workout plans. GymZ brings them into one app, with three roles: member, trainer and admin.",
       },
-      role: { fr: "", en: "" },
+      role: {
+        fr: "J’ai conçu et réalisé l’application seul pendant mon stage : l’interface Flutter, l’API Spring Boot et la base MySQL. Le générateur de programmes utilise un modèle d’IA pré-entraîné.",
+        en: "I designed and built the app on my own during my internship: the Flutter interface, the Spring Boot API and the MySQL database. The workout generator uses a pretrained AI model.",
+      },
       steps: [
         {
           fr: "Le membre crée son compte avec une photo. Son mot de passe est haché avec BCrypt.",
           en: "Members create an account with a photo. Their password is hashed with BCrypt.",
+        },
+        {
+          fr: "À l’entrée, il présente son QR code. L’accès est accordé si son abonnement est actif.",
+          en: "At the entrance, they show their QR code. Access is granted if their membership is active.",
         },
         {
           fr: "Il s’inscrit à un cours et reçoit une notification avec l’horaire.",
@@ -227,13 +236,53 @@ export const projects: Project[] = [
           en: "They request a session with a trainer, who accepts the booking.",
         },
         {
-          fr: "Il compose son programme jour par jour, avec des exercices classés par groupe musculaire.",
-          en: "They build their plan day by day, with exercises sorted by muscle group.",
+          fr: "Il compose son programme jour par jour, avec des exercices classés par groupe musculaire et accompagnés d’un tutoriel vidéo.",
+          en: "They build their plan day by day, with exercises sorted by muscle group, each with a video tutorial.",
+        },
+        {
+          fr: "Il peut aussi laisser l’IA remplir sa semaine : il choisit son objectif, son niveau, sa fréquence et ses jours d’entraînement.",
+          en: "They can also let the AI fill in their week: they choose their goal, level, frequency and training days.",
+        },
+        {
+          fr: "L’administrateur suit les utilisateurs, les abonnements et les réservations sur un tableau de bord.",
+          en: "The admin follows users, memberships and bookings on a dashboard.",
         },
       ],
-      challenge: { fr: "", en: "" },
+      challenge: {
+        fr: "Trouver la meilleure source d’exercices : une source assez complète pour couvrir tous les groupes musculaires et tous les types d’exercices.",
+        en: "Finding the best source of exercises: one complete enough to cover every muscle group and every kind of exercise.",
+      },
       results: [],
-      screenshots: [],
+      clip: {
+        src: { fr: "/projects/gymz/gymz-fr.mp4", en: "/projects/gymz/gymz-en.mp4" },
+        poster: { fr: "/projects/gymz/poster-fr.webp", en: "/projects/gymz/poster-en.webp" },
+        width: 1080,
+        height: 1080,
+        alt: {
+          fr: "L’application en 24 secondes, sans le son",
+          en: "The app in 24 seconds, without sound",
+        },
+      },
+      screenshots: [
+        {
+          src: "/projects/gymz/plan.webp",
+          width: 1600,
+          height: 737,
+          alt: {
+            fr: "Les exercices par muscle, le générateur de programmes et la semaine remplie",
+            en: "Exercises by muscle, the workout generator and the week it filled in",
+          },
+        },
+        {
+          src: "/projects/gymz/gym.webp",
+          width: 1600,
+          height: 737,
+          alt: {
+            fr: "Le QR code d’entrée, l’inscription à un cours et le tableau de bord de l’administrateur",
+            en: "The entry QR code, signing up for a class and the admin dashboard",
+          },
+        },
+      ],
     },
   },
   {

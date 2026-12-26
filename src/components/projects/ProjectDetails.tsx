@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { text, ui, type Locale, type Localized, type Project } from "@/content/portfolio";
+import { ProjectClip } from "./ProjectClip";
 import styles from "./project.module.css";
 
 /** With `npm run dev`, empty parts show where they will go. Visitors never see them. */
@@ -18,6 +19,7 @@ export function ProjectDetails({ project, locale }: Props) {
   const steps = list(details.steps);
   const results = (details.results ?? []).filter(({ value, label }) => value && say(label));
   const shots = details.screenshots ?? [];
+  const { clip } = details;
 
   return (
     <>
@@ -40,6 +42,15 @@ export function ProjectDetails({ project, locale }: Props) {
           {demo && <LinkButton href={demo}>{ui.demo[locale]}</LinkButton>}
           {github && <LinkButton href={github}>{ui.github[locale]}</LinkButton>}
         </p>
+      )}
+
+      {clip && (
+        <figure className="mt-8 max-w-[34rem]">
+          <ProjectClip src={clip.src[locale]} poster={clip.poster[locale]} width={clip.width} height={clip.height} label={say(clip.alt)} />
+          <figcaption aria-hidden className="mt-2 text-paper/75">
+            {say(clip.alt)}
+          </figcaption>
+        </figure>
       )}
 
       <Part title={ui.problem[locale]} filled={!!say(details.problem)}>
