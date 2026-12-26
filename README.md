@@ -14,7 +14,7 @@ Versions are listed in [CHANGELOG.md](CHANGELOG.md). To save work or return to a
 
 - **Text and links:** `src/content/portfolio.ts`. Fill in a project's `github` or `demo` and its button appears.
 - **Desk artwork:** `public/desk` (landscape) and `public/desk_mobile` (portrait), placed with their `positions.json`. After changing any of these files, run `npm run scene`: it rebuilds the shadows, glows, blurred edges and the night version (lamp off) in `src/components/desk/assets`.
-- **The right side of the room:** `src/components/desk/right`. Its text and the certificates are in `room` and `wall` in `src/content/portfolio.ts`. After changing a picture in `public/room-right`, or the CV, run `npm run room-right`: it hangs the certificates, cuts out the curtains, lights the room and draws the page of the printer.
+- **The right side of the room:** `src/components/desk/right`. Its text and the certificates are in `room` and `wall` in `src/content/portfolio.ts`. After changing a picture in `artwork/room-right`, or the CV, run `npm run room-right`: it hangs the certificates, cuts out the curtains, lights the room and draws the page of the printer.
 - **What each object opens:** `src/components/desk/scene.ts`.
 - **The desk:** `<Desk />` in `src/components/desk`.
 - **Adem waving, and his link to LinkedIn:** `src/components/desk/Adem.tsx`. The address is `linkedin` in `src/content/portfolio.ts`.
@@ -25,6 +25,7 @@ Versions are listed in [CHANGELOG.md](CHANGELOG.md). To save work or return to a
 - **The assistant in the laptop:** `src/components/desk/Assistant.tsx`. `src/lib/ask.ts` finds the answers in `src/content/portfolio.ts`, in the browser, without a language model. New text is searchable right away. Its own words and the example questions are in `assistant` and `questions`.
 - **Under the desk:** `src/components/after`: experience (`Pitch.tsx`), skills (`Toolbox.tsx`), education (`Background.tsx`), contact (`Contact.tsx`) and the menu (`NavBar.tsx`). Their text is in `after`, `experiences`, `skills`, `education`, `certifications` and `languages` in `src/content/portfolio.ts`. The contact form has no server: it opens the visitor's email app.
 - **Social preview:** `src/app/opengraph-image.jpg`.
+- **The address of the site:** `siteUrl` in `src/content/portfolio.ts`. The link previews, `sitemap.xml` and `robots.txt` use it.
 - `private/` holds the original CV, with the phone number. It is ignored by git: keep it out of `public/`.
 
 ## Project pages

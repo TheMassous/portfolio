@@ -51,6 +51,9 @@ export interface ProjectExtras {
   screenshots?: { src: string; width: number; height: number; alt: Localized }[];
 }
 
+/** The address of the site, for link previews and search engines. */
+export const siteUrl = "https://adem-massous.dev";
+
 export const profile = {
   name: "Adem Massous",
   role: {
@@ -579,7 +582,7 @@ export const gate = {
   home: { fr: "Accueil", en: "Home" },
 } satisfies Record<string, Localized>;
 
-/** The certificates on the wall, to the right of the desk. Their pictures are in public/room-right/certifications: see scripts/build-right.mjs. */
+/** The certificates on the wall, to the right of the desk. Their pictures are in artwork/room-right/certifications: see scripts/build-right.mjs. */
 export type CertificateId = "datacamp" | "nvidia" | "coding-moon";
 export const wall: { id: CertificateId; name: string; issuer: string; date?: Localized; note?: Localized; url?: string }[] = [
   {
