@@ -16,6 +16,7 @@ Versions are listed in [CHANGELOG.md](CHANGELOG.md). To save work or return to a
 - **Desk artwork:** `public/desk` (landscape) and `public/desk_mobile` (portrait), placed with their `positions.json`. After changing any of these files, run `npm run scene`: it rebuilds the shadows, glows, blurred edges and the night version (lamp off) in `src/components/desk/assets`.
 - **What each object opens:** `src/components/desk/scene.ts`.
 - **The desk:** `<Desk />` in `src/components/desk`.
+- **Adem waving, and his link to LinkedIn:** `src/components/desk/Adem.tsx`. The address is `linkedin` in `src/content/portfolio.ts`.
 - **How the objects arrive after the ball:** `src/components/desk/arrivals.ts`: when each one comes (`ARRIVALS`, in screen heights scrolled) and how it moves.
 - **The story:** `<Story />` in `src/components/story`. `timeline.ts` says when everything happens, in screen heights scrolled. Pictures and positions are in `public/story`, captions in `story` in `src/content/portfolio.ts`.
 - **Both together:** `src/components/Experience.tsx` places the desk under the end of the story, and connects "Skip story" and the football.

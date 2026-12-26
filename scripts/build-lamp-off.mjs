@@ -5,6 +5,7 @@
  * - backdrop-off.webp  the same for backdrop.webp
  * - off-*.webp         the same for each object
  * - hole-*-off.webp    the same for the wall behind the objects that leave the desk
+ * - hand*-off.webp    the same for the waving hand
  */
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
@@ -13,6 +14,7 @@ const ASSETS = "src/components/desk/assets";
 /** Same values as in build-scene.mjs. */
 const PAD = 0.3;
 const LEAVES = ["xray", "laptop", "blocks", "frame"];
+const HAND = { wide: [856, 262], tall: [482, 512] };
 
 /** All in px of base.webp. */
 const scenes = [
@@ -147,5 +149,6 @@ for (const { name, dir: source, light, shade, bulb, knob } of scenes) {
     if (LEAVES.includes(id))
       await saveSprite(`${dir}/hole-${id}.webp`, left - Math.round(width * PAD), top - Math.round(height * PAD), lit, `${dir}/hole-${id}-off.webp`);
   }
+  for (const part of ["hand-behind", "hand", "hand-sleeve"]) await saveSprite(`${dir}/${part}.webp`, ...HAND[name], lit, `${dir}/${part}-off.webp`);
   console.log(`${name}, lamp off: done`);
 }

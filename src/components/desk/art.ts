@@ -89,6 +89,18 @@ import tallEnvelope from "../../../public/desk_mobile/layers/envelope.webp";
 import tallEnvelopeOff from "./assets/tall/off-envelope.webp";
 import tallEnvelopeEffect from "./assets/tall/shadow-envelope.webp";
 import tallPositions from "../../../public/desk_mobile/positions.json";
+import wideHandBehind from "./assets/wide/hand-behind.webp";
+import wideHandBehindOff from "./assets/wide/hand-behind-off.webp";
+import wideHand from "./assets/wide/hand.webp";
+import wideHandOff from "./assets/wide/hand-off.webp";
+import wideHandSleeve from "./assets/wide/hand-sleeve.webp";
+import wideHandSleeveOff from "./assets/wide/hand-sleeve-off.webp";
+import tallHandBehind from "./assets/tall/hand-behind.webp";
+import tallHandBehindOff from "./assets/tall/hand-behind-off.webp";
+import tallHand from "./assets/tall/hand.webp";
+import tallHandOff from "./assets/tall/hand-off.webp";
+import tallHandSleeve from "./assets/tall/hand-sleeve.webp";
+import tallHandSleeveOff from "./assets/tall/hand-sleeve-off.webp";
 
 export const rooms = {
   wide: { backdrop: wideBackdrop, base: wideBase, backdropOff: wideBackdropOff, baseOff: wideBaseOff },
@@ -153,4 +165,11 @@ export const holes: Partial<Record<ObjectId, { wide: string; tall: string; wideO
 export const frameParts = {
   whole: { wide: wideFrameWhole.src, tall: tallFrame.src, wideOff: wideFrameWholeOff.src, tallOff: tallFrameOff.src },
   head: { image: wideFrameHead.src, off: wideFrameHeadOff.src },
+};
+
+/** The raised hand of Adem, from back to front: the wall behind it, the hand, and the cuff over its wrist. */
+export const hand = {
+  behind: { wide: wideHandBehind.src, tall: tallHandBehind.src, wideOff: wideHandBehindOff.src, tallOff: tallHandBehindOff.src },
+  palm: { wide: wideHand.src, tall: tallHand.src, wideOff: wideHandOff.src, tallOff: tallHandOff.src },
+  sleeve: { wide: wideHandSleeve.src, tall: tallHandSleeve.src, wideOff: wideHandSleeveOff.src, tallOff: tallHandSleeveOff.src },
 };

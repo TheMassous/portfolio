@@ -67,7 +67,7 @@ export const profile = {
   },
   location: "Calais, France",
   email: "ademmassous789@gmail.com",
-  linkedin: "https://linkedin.com/in/ademmassous/",
+  linkedin: "https://www.linkedin.com/in/ademmassous/",
   github: "https://github.com/TheMassous",
   /** Public copy of the CV, without the phone number. */
   cv: "/CV-MassousAdem-alternance.pdf",
@@ -578,6 +578,7 @@ export const ui = {
   downloadCv: { fr: "Télécharger mon CV (PDF)", en: "Download my résumé (PDF, in French)" },
   lampOff: { fr: "Éteindre la lampe", en: "Turn off the lamp" },
   lampOn: { fr: "Allumer la lampe", en: "Turn on the lamp" },
+  linkedin: { fr: "LinkedIn d’Adem (nouvel onglet)", en: "Adem’s LinkedIn (new tab)" },
   replay: { fr: "Revoir mon histoire", en: "Replay my story" },
 } satisfies Record<string, Localized>;
 
