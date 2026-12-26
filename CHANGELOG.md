@@ -5,6 +5,9 @@ To return to one, see [docs/going-back.md](docs/going-back.md).
 
 ## Next version
 
+- The right side of the room: a clock on time, three certificates, a printer for the résumé, music, curtains and a ceiling light that lights both sides.
+- A small light blinks on each project of the desk, to show that it can be opened.
+- A first page to pick the story or the desk: the room at six and today, out of focus, with the ball between the two. A "Home" button leads back to it.
 - The laptop answers questions about the résumé and the projects, and quotes its sources.
 - The phone, with the logo on its screen, opens the Vermeg internship, and the dumbbell opens GymZ.
 - The tools of the toolbox show the projects they were used in. AI comes first in the skills and in the title.

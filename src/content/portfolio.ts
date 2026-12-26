@@ -567,6 +567,64 @@ export const match = {
   winner: { fr: "88’ But de l’AS Comète", en: "88’ Goal for AS Comète" },
 } satisfies Record<string, string | Localized | Localized[]>;
 
+/** The first page, where the visitor picks the story or the desk. */
+export const gate = {
+  question: { fr: "Par où commencer ?", en: "Where to first?" },
+  story: { fr: "Mon histoire", en: "My story" },
+  storyText: { fr: "De mes six ans devant l’ordinateur jusqu’à Calais, en faisant défiler.", en: "From a six-year-old at a computer to Calais, France. Just scroll." },
+  storyAction: { fr: "Lancer l’histoire", en: "Play the story" },
+  desk: { fr: "Mon bureau", en: "My desk" },
+  deskText: { fr: "Mes projets, mon parcours et de quoi me contacter.", en: "My projects, my background and how to reach me." },
+  deskAction: { fr: "Aller au bureau", en: "Go to the desk" },
+  home: { fr: "Accueil", en: "Home" },
+} satisfies Record<string, Localized>;
+
+/** The certificates on the wall, to the right of the desk. Their pictures are in public/room-right/certifications: see scripts/build-right.mjs. */
+export type CertificateId = "datacamp" | "nvidia" | "coding-moon";
+export const wall: { id: CertificateId; name: string; issuer: string; date?: Localized; note?: Localized; url?: string }[] = [
+  {
+    id: "datacamp",
+    name: "Explainable AI in Python",
+    issuer: "DataCamp",
+    date: { fr: "27 septembre 2025", en: "September 27, 2025" },
+  },
+  {
+    id: "nvidia",
+    name: "Building LLM Applications With Prompt Engineering",
+    issuer: "NVIDIA",
+    url: "https://learn.nvidia.com/certificates?id=SEHnW4EgQCqW42xfSxopcg",
+  },
+  {
+    id: "coding-moon",
+    name: "Coding Moon Challenge 3",
+    issuer: "EPI Educational Group",
+    date: { fr: "22 et 23 février 2025", en: "February 22–23, 2025" },
+    note: { fr: "4e place avec l’équipe The Golden Square.", en: "4th place with The Golden Square team." },
+  },
+];
+
+/** The right side of the room. */
+export const room = {
+  label: { fr: "Le côté droit de la pièce", en: "The right side of the room" },
+  look: { fr: "Regarder à droite", en: "Look right" },
+  swipe: { fr: "Glissez pour tout voir", en: "Swipe to look around" },
+  clock: { fr: "Horloge", en: "Clock" },
+  certificate: { fr: "Certificat", en: "Certificate" },
+  check: { fr: "Vérifier le certificat", en: "Verify the certificate" },
+  print: { fr: "Imprimer mon CV", en: "Print my résumé" },
+  printing: { fr: "Impression…", en: "Printing…" },
+  cv: { fr: "Mon CV", en: "My résumé" },
+  cvPreview: { fr: "Aperçu de mon CV", en: "Preview of my résumé, in French" },
+  close: { fr: "Fermer les rideaux", en: "Close the curtains" },
+  open: { fr: "Ouvrir les rideaux", en: "Open the curtains" },
+  lightOn: { fr: "Allumer la lumière", en: "Turn on the light" },
+  lightOff: { fr: "Éteindre la lumière", en: "Turn off the light" },
+  play: { fr: "Lancer la musique", en: "Play some music" },
+  stop: { fr: "Couper la musique", en: "Stop the music" },
+  /** From the tags of beat.mp3. */
+  credit: "Summertime Feelings, prod.laphea",
+} satisfies Record<string, string | Localized>;
+
 /** Interface text. */
 export const ui = {
   deskLabel: { fr: "Bureau interactif", en: "Interactive desk" },

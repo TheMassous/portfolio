@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { HomeButton } from "@/components/HomeButton";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { after, type Locale } from "@/content/portfolio";
 import { goToSection, sections, type SectionId } from "./sections";
@@ -7,7 +8,7 @@ const item =
   "min-h-11 cursor-pointer rounded-lg px-3 text-sm font-bold text-paper/80 hover:text-paper focus-visible:outline-3 focus-visible:outline-glow aria-[current]:bg-paper aria-[current]:text-ink";
 
 /** Follows the page from the end of the desk to the end. Small screens keep the essentials. */
-export function NavBar({ locale, onDesk }: { locale: Locale; onDesk: () => void }) {
+export function NavBar({ locale, onDesk, onHome }: { locale: Locale; onDesk: () => void; onHome: () => void }) {
   const [current, setCurrent] = useState<SectionId>();
 
   useEffect(() => {
@@ -47,7 +48,10 @@ export function NavBar({ locale, onDesk }: { locale: Locale; onDesk: () => void 
             </button>
           ))}
         </nav>
-        <LanguageSwitch />
+        <div className="flex gap-2">
+          <HomeButton onClick={onHome} />
+          <LanguageSwitch />
+        </div>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { useMotionValue, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { After, goToSection } from "@/components/after";
 import { Desk } from "@/components/desk";
+import { Gate, type Side } from "@/components/gate";
 import { Story, storyVars } from "@/components/story/Story";
 import { T } from "@/components/story/timeline";
 import storyStyles from "@/components/story/story.module.css";
@@ -13,7 +14,7 @@ import { useLocale } from "@/lib/locale";
 
 const findFootball = () => document.querySelector('#desk [data-object="football"]');
 
-/** The story, then the desk it lands on, then everything else. */
+/** The first page, then the story, the desk it lands on, and everything else. */
 export function Experience() {
   const locale = useLocale();
   const landing = useRef<HTMLDivElement>(null);
@@ -22,6 +23,9 @@ export function Experience() {
   const arrival = useTransform(progress, (v) => v - T.fall[1]);
   const [arrived, setArrived] = useState(false);
   const [skipped, setSkipped] = useState(false);
+  /** The first page, on top of the rest. "revealing": it is fading, and the page underneath comes alive. */
+  const [gate, setGate] = useState<{ from: Side | null; revealing?: boolean } | null>({ from: null });
+  const covered = gate !== null && !gate.revealing;
 
   // The desk takes over once every object is in place, just before the end of the page.
   useEffect(() => {
@@ -57,9 +61,25 @@ export function Experience() {
   // A link to a project goes straight to the desk, which opens it.
   useEffect(() => {
     if (!projectInLink()) return;
-    const frame = requestAnimationFrame(skip);
+    const frame = requestAnimationFrame(() => {
+      setGate(null);
+      skip();
+    });
     return () => cancelAnimationFrame(frame);
   }, [skip]);
+
+  // So does the Forward button of the browser, from the first page.
+  const gateOpen = gate !== null;
+  useEffect(() => {
+    if (!gateOpen) return;
+    const follow = () => {
+      if (!projectInLink()) return;
+      setGate(null);
+      skip();
+    };
+    window.addEventListener("popstate", follow);
+    return () => window.removeEventListener("popstate", follow);
+  }, [gateOpen, skip]);
 
   const replay = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -67,30 +87,64 @@ export function Experience() {
     requestAnimationFrame(() => requestAnimationFrame(() => skipButton.current?.focus({ preventScroll: true })));
   }, []);
 
+  const homeFromStory = useCallback(() => setGate({ from: "story" }), []);
+  const homeFromDesk = useCallback(() => setGate({ from: "desk" }), []);
+
+  /** Under the first page, which still covers everything. */
+  const prepare = useCallback(
+    (side: Side) => {
+      if (side === "desk") {
+        setSkipped(true);
+        goToDesk();
+      } else window.scrollTo({ top: 0, behavior: "instant" });
+    },
+    [goToDesk],
+  );
+
+  const enter = useCallback(
+    (side: Side) => {
+      setGate(null);
+      if (side === "story") replay();
+      else requestAnimationFrame(() => document.getElementById("desk")?.focus({ preventScroll: true }));
+    },
+    [replay],
+  );
+
   return (
-    <div style={storyVars}>
-      <Story onSkip={skip} skipRef={skipButton} landingTarget={findFootball} over={arrived} progress={progress} />
-      <div
-        ref={landing}
-        className={storyStyles.landing}
-        // Tabbing into the desk while the story still covers it: go there.
-        // Not when the desk itself gets the focus, from a click on the story.
-        onFocus={(event) => {
-          if (!arrived && event.target.id !== "desk") goToDesk();
-        }}
-      >
-        <div>
-          <Desk
-            active={arrived}
-            arrival={arrival}
-            greeting={skipped ? undefined : story.today[locale]}
-            onReplayStory={replay}
-            onContinue={() => goToSection("experience")}
-            priority={false}
-          />
+    <>
+      <div style={storyVars} inert={covered}>
+        <Story onSkip={skip} onHome={homeFromStory} skipRef={skipButton} landingTarget={findFootball} over={arrived} progress={progress} />
+        <div
+          ref={landing}
+          className={storyStyles.landing}
+          // Tabbing into the desk while the story still covers it: go there.
+          // Not when the desk itself gets the focus, from a click on the story.
+          onFocus={(event) => {
+            if (!arrived && event.target.id !== "desk") goToDesk();
+          }}
+        >
+          <div>
+            <Desk
+              active={arrived && !covered}
+              arrival={arrival}
+              greeting={skipped ? undefined : story.today[locale]}
+              onReplayStory={replay}
+              onHome={homeFromDesk}
+              onContinue={() => goToSection("experience")}
+              priority={false}
+            />
+          </div>
         </div>
+        <After onDesk={skip} onHome={homeFromDesk} onRestart={replay} />
       </div>
-      <After onDesk={skip} onRestart={replay} />
-    </div>
+      {gate && (
+        <Gate
+          from={gate.from}
+          onChoose={prepare}
+          onReveal={() => setGate((now) => now && { ...now, revealing: true })}
+          onGone={enter}
+        />
+      )}
+    </>
   );
 }

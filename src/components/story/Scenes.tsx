@@ -79,7 +79,7 @@ function Picture({ image, tall, first, loading }: { image: StaticImageData; tall
 const SCREEN_TALL = "M489 785Q508 781 538 781.5Q537 845 529 903Q504 900 484 891.5Q475 862 479 830Q482 800 489 785Z";
 const SCREEN = "M867 303Q895 298 926 302Q925 370 916 441Q895 440 866 430Q851 402 857 370Q860 332 867 303Z";
 
-export function ComputerScene({ dark, glow, load = true }: { dark: Opacity; glow: Opacity; load?: boolean }) {
+export function ComputerScene({ dark, glow, load = true, children }: { dark: Opacity; glow: Opacity; load?: boolean; children?: ReactNode }) {
   const light = useId();
   return (
     <Scene image={age6} tall={age6Tall} focus={[0.64, 0.9]} tallFocus={0.6} load={load} first>
@@ -100,6 +100,7 @@ export function ComputerScene({ dark, glow, load = true }: { dark: Opacity; glow
         </svg>
         <div className={styles.screenHalo} />
       </m.div>
+      {children}
     </Scene>
   );
 }

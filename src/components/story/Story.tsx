@@ -32,6 +32,8 @@ const CLOCK = [87 * 60 + 5, 88 * 60 + 25];
 
 interface Props {
   onSkip: () => void;
+  /** Back to the first page. */
+  onHome: () => void;
   skipRef: Ref<HTMLButtonElement>;
   /** Finds the football of the desk, where the ball lands. */
   landingTarget: () => Element | null;
@@ -41,7 +43,7 @@ interface Props {
   progress: MotionValue<number>;
 }
 
-export function Story({ onSkip, skipRef, landingTarget, over, progress }: Props) {
+export function Story({ onSkip, onHome, skipRef, landingTarget, over, progress }: Props) {
   const locale = useLocale();
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -207,11 +209,11 @@ export function Story({ onSkip, skipRef, landingTarget, over, progress }: Props)
             </m.div>
 
             <m.div style={{ opacity: bar }} inert={barGone} className={barGone ? undefined : "pointer-events-auto"}>
-              <TopBar onSkip={onSkip} skipRef={skipRef} />
+              <TopBar onSkip={onSkip} onHome={onHome} skipRef={skipRef} />
             </m.div>
           </div>
         </div>
-        <Stills onSkip={onSkip} />
+        <Stills onSkip={onSkip} onHome={onHome} />
       </section>
     </LazyMotion>
   );

@@ -4,7 +4,7 @@ import type { MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { art, holes, type ObjectId } from "./art";
-import { SPRITE_PAD, type SceneObject } from "./scene";
+import { SPRITE_PAD, objects, type SceneObject } from "./scene";
 import styles from "./desk.module.css";
 
 const spring = { type: "spring", stiffness: 380, damping: 24 } as const;
@@ -12,6 +12,8 @@ const spring = { type: "spring", stiffness: 380, damping: 24 } as const;
 const rise = { rest: { y: "0%" }, active: { y: "-11%" } };
 const shrink = { rest: { opacity: 1, scale: 1 }, active: { opacity: 0.7, scale: 0.86 } };
 const light = { rest: { opacity: 0 }, active: { opacity: 1 } };
+/** The signal makes way for the name. */
+const hush = { rest: { opacity: 1 }, active: { opacity: 0 } };
 const reveal = { rest: { opacity: 0, y: 6 }, active: { opacity: 1, y: 0 } };
 
 interface Props {
@@ -28,10 +30,19 @@ interface Props {
 }
 
 export function DeskObject({ object, name, active, missing, screen, loading, onSelect }: Props) {
-  const { id, opens, reaction } = object;
+  const { id, opens, reaction, signal } = object;
   const { wide, tall } = art[id];
   const touch = useRef(false);
   const lifts = reaction === "lift";
+  const blink = signal && (
+    <m.span
+      aria-hidden
+      variants={hush}
+      transition={{ duration: 0.16 }}
+      className={styles.signal}
+      style={{ "--wx": signal.wide[0], "--wy": signal.wide[1], "--tx": signal.tall[0], "--ty": signal.tall[1], "--turn": objects.indexOf(object) } as CSSProperties}
+    />
+  );
 
   const effect = (
     <m.span
@@ -70,10 +81,12 @@ export function DeskObject({ object, name, active, missing, screen, loading, onS
       <m.span variants={lifts ? rise : undefined} transition={spring} className={`absolute inset-0 ${lifts ? styles.deep : ""}`}>
         <Picture wide={wide.image.src} tall={tall.image.src} wideOff={wide.off.src} tallOff={tall.off.src} loading={loading} />
         {lifts && screen}
+        {lifts && blink}
       </m.span>
       {!lifts && effect}
       {/* Over the light, so that what it says stays readable. */}
       {!lifts && screen}
+      {!lifts && blink}
       <span aria-hidden className={`pointer-events-none absolute bottom-full left-1/2 mb-3 short:mb-1 ${styles.label}`}>
         <m.span
           variants={reveal}

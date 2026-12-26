@@ -1,3 +1,127 @@
+/* The two sides of the room, next to each other: turning the head slides both. */
+.side {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  transition:
+    transform 0.9s cubic-bezier(0.65, 0, 0.2, 1),
+    visibility 0.9s;
+}
+.side[data-turned] {
+  transform: translateX(-100%);
+  visibility: hidden;
+}
+.rightSide {
+  transform: translateX(100%);
+  visibility: hidden;
+}
+.rightSide[data-turned] {
+  transform: none;
+  visibility: visible;
+}
+.side[data-still] {
+  transition: none;
+}
+.turn {
+  /* From 0, far from the mouse, to 1. */
+  --near: 0;
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  right: 0.75rem;
+  translate: 0 -50%;
+  opacity: calc(0.4 + 0.6 * var(--near));
+  text-shadow: 0 1px 4px rgb(5 11 28 / 0.9);
+  transition: opacity 0.12s linear;
+}
+.turn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0.35rem;
+  background: var(--color-night);
+  opacity: calc(0.15 + 0.5 * var(--near));
+}
+.turn:focus-visible {
+  opacity: 1;
+}
+.turn[data-turned] {
+  flex-direction: row-reverse;
+  right: auto;
+  left: 0.75rem;
+}
+.turn[data-turned] svg {
+  rotate: 180deg;
+}
+/* A finger does not come closer little by little. */
+@media (hover: none) {
+  .turn {
+    opacity: 0.75;
+  }
+  .turn::before {
+    opacity: 0.4;
+  }
+}
+@media (orientation: portrait) {
+  .turn {
+    top: auto;
+    bottom: 5.25rem;
+    translate: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .turn {
+    top: 0.5rem;
+    right: 0.5rem;
+    translate: none;
+  }
+  .turn[data-turned] {
+    top: 40%;
+    left: 0.5rem;
+  }
+  .turn[data-turned] span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/*
+ * The ceiling light, over the whole picture and its blurred surroundings, but
+ * not the window: outside it is still night. "overlay" keeps the outlines dark,
+ * so that everything stays crisp. Same color as in build-right.mjs, and less of
+ * it around the lamp, which already shines there.
+ */
+.ceiling {
+  position: absolute;
+  z-index: 21;
+  inset: -60%;
+  pointer-events: none;
+  background: radial-gradient(24% 28% at 38% 55%, rgb(255 248 236 / 0.3), rgb(255 248 236));
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.35s;
+  /* The panes of the window, in % of these 220%: (x + 60) / 2.2. */
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 44.18% 0, 52.36% 0, 52.36% 38.32%, 44.18% 38.32%, 44.18% 0, 0 0, 44.23% 39.82%, 52.36% 39.82%, 52.36% 50.86%, 44.23% 50.86%, 44.23% 39.82%, 0 0);
+}
+.ceiling[data-on] {
+  opacity: 0.6;
+}
+@media (orientation: portrait) {
+  .ceiling {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 44.32% 35.32%, 55.55% 35.32%, 55.55% 40.64%, 44.32% 40.64%, 44.32% 35.32%, 0 0, 44.32% 41.36%, 55.55% 41.36%, 55.55% 46.23%, 44.32% 46.23%, 44.32% 41.36%, 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+}
+
 /* The room keeps its ratio, so everything placed in % stays glued to the picture. */
 .room {
   --ratio: 16 / 9;
@@ -178,6 +302,52 @@
   .controls[data-arriving] {
     opacity: 0;
     pointer-events: none;
+  }
+}
+
+/* A small light on each project: it can be opened. They blink one after the other. */
+.signal {
+  --x: var(--wx);
+  --y: var(--wy);
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: clamp(0.5rem, 0.8vw, 0.8rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.signal::before,
+.signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.signal::before {
+  border: 2px solid #ffb27a;
+  opacity: 0;
+  animation: signal 3s ease-out infinite;
+  animation-delay: calc(var(--turn) * 0.35s);
+}
+.signal::after {
+  background: #ff8a3d;
+  box-shadow: 0 0 0 1.5px #fff6e6, 0 0 0 2.5px rgb(30 26 36 / 0.55);
+}
+@keyframes signal {
+  0% { transform: scale(1); opacity: 0; }
+  8% { opacity: 1; }
+  55%, 100% { transform: scale(4.2); opacity: 0; }
+}
+@media (orientation: portrait) {
+  .signal {
+    --x: var(--tx);
+    --y: var(--ty);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal::before {
+    animation: none;
   }
 }
 
