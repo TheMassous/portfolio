@@ -1,0 +1,439 @@
+.section {
+  position: relative;
+  overflow: clip;
+  outline: none;
+}
+.inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(6rem, 14vh, 9rem) clamp(1rem, 5vw, 3rem) clamp(5rem, 12vh, 8rem);
+}
+.title {
+  font-size: clamp(2.25rem, 6.4vw, 4.25rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.intro {
+  margin-top: 0.9rem;
+  font-size: 1.125rem;
+  max-width: 38rem;
+}
+.subtitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.card {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 0 0.6rem 0 rgb(12 10 20 / 0.35);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.6rem;
+  background: var(--color-glow);
+  color: var(--color-ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: translate 0.15s ease-out;
+}
+.button:focus-visible {
+  outline: 3px solid var(--color-paper);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 7px var(--color-ember);
+}
+@media (hover: hover) {
+  .button:hover {
+    translate: 0 -3px;
+  }
+}
+
+/* 1. The pitch, by night */
+.pitch {
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.035) 0 9rem, transparent 9rem 18rem),
+    linear-gradient(#143c37, #1c5a45 60%, #17503d);
+  color: var(--color-paper);
+}
+.pitch .inner {
+  position: relative;
+  padding-top: clamp(9rem, 24vh, 14rem);
+}
+.hill {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(3.5rem, 11vw, 9rem);
+}
+.floodlight {
+  position: absolute;
+  top: clamp(4.25rem, 7vw, 6rem);
+  width: clamp(2.75rem, 6vw, 5.5rem);
+}
+.floodlight[data-side="left"] {
+  left: 2%;
+}
+.floodlight[data-side="right"] {
+  right: 2%;
+  scale: -1 1;
+}
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 60vw;
+  height: 70vw;
+  max-height: 60rem;
+  transform-origin: 0 0;
+  background: radial-gradient(farthest-side at 0 5%, rgb(255 236 190 / 0.42), rgb(255 236 190 / 0.12) 45%, transparent);
+  clip-path: polygon(0 0, 100% 40%, 45% 100%);
+}
+/* The ball and its chalk line. In a narrow column on phones, across the whole pitch otherwise. */
+.route {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 3.75rem;
+  width: 3.25rem;
+  container-type: size;
+  pointer-events: none;
+}
+.ball {
+  width: clamp(2.5rem, 5vw, 3.75rem);
+  aspect-ratio: 1;
+  transform-origin: 50% 50%;
+}
+.goal {
+  position: absolute;
+  bottom: 0;
+  left: -0.25rem;
+  height: 100%;
+  aspect-ratio: 300 / 180;
+}
+@media (min-width: 48rem) {
+  .route {
+    width: 100%;
+  }
+  .goal {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+.net {
+  transform-origin: 50% 10%;
+  transition: transform 0.5s cubic-bezier(0.3, 2.6, 0.5, 1);
+}
+.goal[data-scored="true"] .net {
+  transform: scale(1.05, 1.12);
+}
+.shout {
+  position: absolute;
+  left: 50%;
+  bottom: 74%;
+  translate: -50% 0;
+  padding: 0.1rem 1rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 0.75rem;
+  background: var(--color-glow);
+  color: var(--color-ink);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.3) rotate(-14deg);
+  transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1), opacity 0.12s;
+}
+.goal[data-scored="true"] .shout {
+  opacity: 1;
+  transform: rotate(-5deg);
+}
+
+/* 2. The workshop */
+.workshop {
+  background: radial-gradient(circle, rgb(30 26 36 / 0.13) 0 2.5px, transparent 3px) 0 0 / 2.25rem 2.25rem, #f1e1c4;
+  color: var(--color-ink);
+  border-block: 4px solid var(--color-ink);
+}
+.lid {
+  transform-origin: 50% 128px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.peek {
+  transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.workshop[data-packed] .lid {
+  transform: translateY(24px) scaleY(0.35);
+}
+.workshop[data-packed] .peek {
+  transform: translateY(50px);
+}
+.toolbox {
+  transition: rotate 0.2s;
+}
+@media (hover: hover) {
+  .toolbox:hover {
+    animation: shake 0.5s ease-in-out;
+  }
+  .tool:hover {
+    rotate: -4deg;
+    scale: 1.1;
+  }
+}
+.toolbox:active {
+  rotate: 3deg;
+}
+@keyframes shake {
+  20% { transform: rotate(-3deg); }
+  45% { transform: rotate(3deg); }
+  70% { transform: rotate(-2deg); }
+}
+.tool {
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.6rem;
+  font-weight: 700;
+  transition: rotate 0.15s, scale 0.15s;
+}
+.workshop[data-packed] .tool {
+  opacity: 0;
+}
+
+/* 3. The sky, before dawn */
+.sky {
+  background: linear-gradient(#16264a, #33366a 45%, #5d3f6d 85%, #6d426b);
+  color: var(--color-paper);
+}
+.sky .inner {
+  position: relative;
+}
+.air {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* From one side of the screen to the other, whatever the width of the text. */
+.lane {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: clamp(6.5rem, 15vw, 11rem);
+  container-type: inline-size;
+  pointer-events: none;
+}
+.plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(16rem, 42vw, 36rem);
+  overflow: visible;
+}
+.cloud {
+  position: absolute;
+  width: clamp(9rem, 24vw, 20rem);
+  opacity: 0.13;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.cloud1 { top: 4%; right: 6%; }
+.cloud2 { top: 34%; left: -4%; width: clamp(12rem, 34vw, 28rem); animation-duration: 34s; }
+.cloud3 { top: 62%; right: -5%; animation-duration: 30s; animation-direction: alternate-reverse; }
+@keyframes drift {
+  from { transform: translateX(-3rem); }
+  to { transform: translateX(4rem); }
+}
+.pass {
+  composes: card;
+  overflow: clip;
+}
+.stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-glow);
+  border-top: 3px dashed var(--color-ink);
+}
+.barcode {
+  flex: none;
+  width: 6.5rem;
+  height: 2.25rem;
+  background: repeating-linear-gradient(to right, var(--color-ink) 0 2px, transparent 2px 5px, var(--color-ink) 5px 9px, transparent 9px 11px, var(--color-ink) 11px 12px, transparent 12px 16px);
+}
+@media (min-width: 48rem) {
+  .pass {
+    display: grid;
+    grid-template-columns: 1fr 13rem;
+    margin-left: calc(var(--step) * 8%);
+  }
+  .stub {
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 0;
+    border-left: 3px dashed var(--color-ink);
+    padding: 1.5rem 1.25rem;
+    transform-origin: 0 100%;
+    transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .barcode {
+    width: 100%;
+    height: 3.5rem;
+  }
+}
+.certificate {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 0.8rem;
+  transition: translate 0.15s ease-out;
+}
+@media (hover: hover) {
+  .certificate:hover {
+    translate: 0 -4px;
+  }
+}
+.hello {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: fit-content;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 1.25rem;
+  transform-origin: 0 100%;
+}
+.hello:nth-child(even) {
+  margin-left: 2.5rem;
+}
+.hello::before {
+  content: "";
+  position: absolute;
+  left: 1.6rem;
+  bottom: -0.62rem;
+  width: 1rem;
+  height: 1rem;
+  rotate: 45deg;
+  background: var(--color-paper);
+  border: solid var(--color-ink);
+  border-width: 0 3px 3px 0;
+}
+
+/* 4. Sunrise, on the coast */
+.dawn {
+  background: linear-gradient(#6d426b, #7d4560 45%, #a8524f 65%, #e58a55 82%, #ffc46e);
+  color: var(--color-paper);
+}
+.dawn .inner {
+  padding-bottom: 2rem;
+}
+.letter {
+  transform-origin: 50% 45%;
+}
+.envelope {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: min(15rem, 60%);
+  margin-left: calc(min(15rem, 60%) / -2);
+  z-index: 5;
+}
+.horizon {
+  position: relative;
+  height: clamp(22rem, 58vh, 34rem);
+  container-type: inline-size;
+}
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 6.5rem;
+  width: clamp(12rem, 30vw, 22rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid var(--color-ink);
+  background: radial-gradient(circle at 50% 35%, #fff0c4, #ffcf73 60%, #ffb357);
+}
+.sea {
+  position: absolute;
+  inset: auto 0 0;
+  height: 10rem;
+  background: linear-gradient(#2b5a80, #16304f 70%);
+  border-top: 4px solid var(--color-ink);
+}
+.sea span {
+  position: absolute;
+  left: 50%;
+  height: 5px;
+  border-radius: 5px;
+  background: #ffcf73;
+  opacity: 0.75;
+  animation: ripple 4s ease-in-out infinite alternate;
+}
+.sea span:nth-child(1) { top: 1rem; width: 12rem; margin-left: -6rem; }
+.sea span:nth-child(2) { top: 2.2rem; width: 8rem; margin-left: -3rem; animation-delay: -1.3s; }
+.sea span:nth-child(3) { top: 3.4rem; width: 5rem; margin-left: -3.5rem; animation-delay: -2.6s; }
+@keyframes ripple {
+  from { transform: translateX(-0.8rem) scaleX(0.85); }
+  to { transform: translateX(0.8rem) scaleX(1.1); }
+}
+.lighthouse {
+  position: absolute;
+  right: 7%;
+  bottom: 9.6rem;
+  height: min(58%, 17rem);
+}
+.lightbeam {
+  position: absolute;
+  right: 50%;
+  top: 6%;
+  width: 34rem;
+  height: 9rem;
+  transform-origin: 100% 50%;
+  background: linear-gradient(to left, rgb(255 240 196 / 0.75), transparent);
+  clip-path: polygon(100% 44%, 0 0, 0 100%, 100% 56%);
+  animation: sweep 6s ease-in-out infinite alternate;
+}
+@keyframes sweep {
+  from { transform: rotate(-9deg); opacity: 0.35; }
+  to { transform: rotate(13deg); opacity: 0.9; }
+}
+.ferry {
+  position: absolute;
+  left: 12%;
+  bottom: 8.4rem;
+  width: clamp(8rem, 20vw, 15rem);
+}
+.bob {
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from { transform: translateY(-2px) rotate(-1deg); }
+  to { transform: translateY(3px) rotate(1.2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .bob, .lightbeam, .sea span, .toolbox:hover {
+    animation: none;
+  }
+  .lid, .peek, .net, .shout, .button, .tool, .certificate {
+    transition: none;
+  }
+  /* What follows the scroll stands still. The ball is already in the net. */
+  .plane, .ferry {
+    transform: none !important;
+  }
+  .sun {
+    transform: translateX(-50%) !important;
+  }
+  .ball {
+    transform: translate(50cqw, 100cqh) translate(-50%, -50%) !important;
+  }
+}

@@ -3,7 +3,7 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { profile, projects, story, text, ui, type ProjectId } from "@/content/portfolio";
+import { after, profile, projects, story, text, ui, type ProjectId } from "@/content/portfolio";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ProjectPage } from "@/components/projects/ProjectPage";
 import { projectInLink } from "@/components/projects/links";
@@ -31,6 +31,8 @@ const pageOf = (id: ProjectId): Page => objects.flatMap(({ id: object, opens }) 
 interface Props {
   /** Called by the football. */
   onReplayStory?: () => void;
+  /** Goes to what is under the desk. Without it, no button. */
+  onContinue?: () => void;
   /** False until the story is over: the desk is still being set up, and nobody speaks. */
   active?: boolean;
   /** Until `active`, the objects arrive one by one: how far that is, in screen heights scrolled since the ball landed. */
@@ -41,7 +43,7 @@ interface Props {
   priority?: boolean;
 }
 
-export function Desk({ onReplayStory, active = true, arrival, greeting: customGreeting, priority = true }: Props) {
+export function Desk({ onReplayStory, onContinue, active = true, arrival, greeting: customGreeting, priority = true }: Props) {
   const locale = useLocale();
   const [open, setOpen] = useState<{ view: View; origin: { x: number; y: number } } | null>(null);
   /** The project whose page is open. */
@@ -128,12 +130,17 @@ export function Desk({ onReplayStory, active = true, arrival, greeting: customGr
   }, []);
 
   // Back and Forward close and open the page. A shared link opens it once the desk is there.
+  // An open page keeps listening, even if turning the phone moves the desk away meanwhile.
+  const listening = active || page !== null;
   useEffect(() => {
-    if (!active) return;
+    if (!listening) return;
     const follow = () => {
       const id = projectInLink();
-      if (id) showPage(pageOf(id));
-      else {
+      if (id) {
+        // From a link further down the page: the browser gives it the focus back.
+        opener.current = null;
+        showPage(pageOf(id));
+      } else {
         pushed.current = false;
         setPage(null);
       }
@@ -147,7 +154,7 @@ export function Desk({ onReplayStory, active = true, arrival, greeting: customGr
       clearTimeout(timer);
       window.removeEventListener("popstate", follow);
     };
-  }, [active, showPage]);
+  }, [listening, showPage]);
 
   function tap(id: ObjectId, action: Action, button: HTMLButtonElement) {
     clearTimeout(tapTimer.current);
@@ -227,7 +234,7 @@ export function Desk({ onReplayStory, active = true, arrival, greeting: customGr
 
             <LanguageSwitch className="absolute top-3 right-3 z-30 short:top-auto short:bottom-1" />
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center p-4 short:p-1">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center gap-2 p-4 short:p-1">
               <button
                 type="button"
                 aria-haspopup="dialog"
@@ -236,6 +243,18 @@ export function Desk({ onReplayStory, active = true, arrival, greeting: customGr
               >
                 {ui.viewAll[locale]}
               </button>
+              {onContinue && (
+                <button
+                  type="button"
+                  onClick={onContinue}
+                  className="group pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-paper/60 bg-night/85 px-4 py-2 font-bold text-paper hover:border-paper focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-glow"
+                >
+                  {after.more[locale]}
+                  <svg viewBox="0 0 24 24" aria-hidden className={`size-5 fill-none stroke-current ${styles.nudge}`} strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 4v15M6 13l6 6 6-6" />
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
         </section>

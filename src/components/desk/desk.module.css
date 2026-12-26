@@ -181,6 +181,19 @@
   }
 }
 
+.nudge {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    animation: none;
+  }
+}
+
 /* The two panes of the window, joined along their left side. */
 .window {
   position: absolute;

@@ -20,6 +20,7 @@ Versions are listed in [CHANGELOG.md](CHANGELOG.md). To save work or return to a
 - **How the objects arrive after the ball:** `src/components/desk/arrivals.ts`: when each one comes (`ARRIVALS`, in screen heights scrolled) and how it moves.
 - **The story:** `<Story />` in `src/components/story`. `timeline.ts` says when everything happens, in screen heights scrolled. Pictures and positions are in `public/story`, captions in `story` in `src/content/portfolio.ts`.
 - **Both together:** `src/components/Experience.tsx` places the desk under the end of the story, and connects "Skip story" and the football.
+- **Under the desk:** `src/components/after`: experience (`Pitch.tsx`), skills (`Toolbox.tsx`), education (`Background.tsx`), contact (`Contact.tsx`) and the menu (`NavBar.tsx`). Their text is in `after`, `experiences`, `skills`, `education`, `certifications` and `languages` in `src/content/portfolio.ts`. The contact form has no server: it opens the visitor's email app.
 - **Social preview:** `src/app/opengraph-image.jpg`.
 - `private/` holds the original CV, with the phone number. It is ignored by git: keep it out of `public/`.
 
