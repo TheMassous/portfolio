@@ -1,5 +1,5 @@
 /**
- * Makes the pictures of the right side of the room, from public/room-right: `npm run room-right`.
+ * Makes the pictures of the right side of the room, from artwork/room-right: `npm run room-right`.
  * - room.webp          room.png in the colors of the desk, so that both sides are one room: same blue at the
  *                      edge where they meet, no glow from the left, darker wood, the certificates of Adem in the frames
  * - curtain-*.webp     each curtain, cut out so that it can close
@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import sharp from "sharp";
 
-const IN = "public/room-right";
+const IN = "artwork/room-right";
 const OUT = "src/components/desk/right/assets";
 /** The desk: its right edge is where this picture begins. */
 const DESK = "src/components/desk/assets/wide/base.webp";
