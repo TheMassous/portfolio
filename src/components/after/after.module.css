@@ -195,14 +195,69 @@
   70% { transform: rotate(-2deg); }
 }
 .tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
   padding: 0.3rem 0.8rem;
   border: 2px solid var(--color-ink);
   border-radius: 0.6rem;
   font-weight: 700;
   transition: rotate 0.15s, scale 0.15s;
 }
-.workshop[data-packed] .tool {
+.workshop[data-packed] [data-tool] {
   opacity: 0;
+}
+/* A dot on the tools that lead to projects. */
+.useful {
+  cursor: pointer;
+}
+.useful::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+.useful[aria-pressed="true"]::after {
+  background: var(--color-ember);
+  scale: 1.5;
+}
+.useful:focus-visible, .usedIn:focus-visible {
+  outline: 3px solid var(--color-ember);
+  outline-offset: 2px;
+}
+.usedIn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.6rem;
+  background: var(--color-paper);
+  font-weight: 700;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.3, 2, 0.5, 1), opacity 0.2s;
+}
+.usedIn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.45rem;
+  background: var(--color-glow);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.usedIn[data-lit] {
+  transform: translateY(-5px) scale(1.06);
+}
+.usedIn[data-lit]::before {
+  opacity: 1;
+}
+.usedIn[data-dim] {
+  opacity: 0.62;
 }
 
 /* 3. The sky, before dawn */
@@ -423,7 +478,7 @@
   .cloud, .bob, .lightbeam, .sea span, .toolbox:hover {
     animation: none;
   }
-  .lid, .peek, .net, .shout, .button, .tool, .certificate {
+  .lid, .peek, .net, .shout, .button, .tool, .usedIn, .usedIn::before, .certificate {
     transition: none;
   }
   /* What follows the scroll stands still. The ball is already in the net. */

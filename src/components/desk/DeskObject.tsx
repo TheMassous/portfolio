@@ -2,7 +2,7 @@
 
 import type { MotionValue } from "motion/react";
 import * as m from "motion/react-m";
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { art, holes, type ObjectId } from "./art";
 import { SPRITE_PAD, type SceneObject } from "./scene";
 import styles from "./desk.module.css";
@@ -21,11 +21,13 @@ interface Props {
   active: boolean;
   /** Not on the desk yet. */
   missing: boolean;
+  /** What its screen shows, for the laptop and the phone. */
+  screen?: ReactNode;
   loading: "eager" | "lazy";
   onSelect: (button: HTMLButtonElement, touch: boolean) => void;
 }
 
-export function DeskObject({ object, name, active, missing, loading, onSelect }: Props) {
+export function DeskObject({ object, name, active, missing, screen, loading, onSelect }: Props) {
   const { id, opens, reaction } = object;
   const { wide, tall } = art[id];
   const touch = useRef(false);
@@ -67,8 +69,11 @@ export function DeskObject({ object, name, active, missing, loading, onSelect }:
       {lifts && effect}
       <m.span variants={lifts ? rise : undefined} transition={spring} className={`absolute inset-0 ${lifts ? styles.deep : ""}`}>
         <Picture wide={wide.image.src} tall={tall.image.src} wideOff={wide.off.src} tallOff={tall.off.src} loading={loading} />
+        {lifts && screen}
       </m.span>
       {!lifts && effect}
+      {/* Over the light, so that what it says stays readable. */}
+      {!lifts && screen}
       <span aria-hidden className={`pointer-events-none absolute bottom-full left-1/2 mb-3 short:mb-1 ${styles.label}`}>
         <m.span
           variants={reveal}

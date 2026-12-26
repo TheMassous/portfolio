@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  assistant,
   certifications,
   education,
   languages,
@@ -12,6 +13,7 @@ import {
   type Project,
   type ProjectId,
 } from "@/content/portfolio";
+import { Assistant } from "./Assistant";
 import type { View } from "./scene";
 
 export function viewTitle(view: View, locale: Locale): string {
@@ -22,6 +24,8 @@ export function viewTitle(view: View, locale: Locale): string {
       return ui.contact[locale];
     case "all":
       return ui.allTitle[locale];
+    case "assistant":
+      return assistant.name[locale];
   }
 }
 
@@ -40,6 +44,8 @@ export function PanelContent({ view, locale, onProject }: Props) {
       return <Contact locale={locale} />;
     case "all":
       return <AllProjects locale={locale} onProject={onProject} />;
+    case "assistant":
+      return <Assistant locale={locale} onProject={onProject} />;
   }
 }
 

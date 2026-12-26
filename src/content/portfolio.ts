@@ -54,8 +54,8 @@ export interface ProjectExtras {
 export const profile = {
   name: "Adem Massous",
   role: {
-    fr: "Élève ingénieur en informatique, data et IA (EILCO)",
-    en: "Engineering student in CS, data and AI (EILCO)",
+    fr: "Élève ingénieur en IA, data et informatique (EILCO)",
+    en: "Engineering student in AI, data and CS (EILCO)",
   },
   pitch: {
     fr: "Élève ingénieur en informatique à l’EILCO, titulaire d’une licence en génie logiciel, je recherche une alternance de deux ans en data et intelligence artificielle.",
@@ -514,11 +514,11 @@ export const languages: { name: Localized; level: Localized; hello: string; code
 ];
 
 export const skills: { name: Localized; items: string[] }[] = [
-  { name: { fr: "Langages", en: "Languages" }, items: ["Dart", "Java", "JS", "C", "SQL", "Python"] },
   {
     name: { fr: "IA / ML", en: "AI / ML" },
     items: ["RAG", "LangChain", "Pandas", "NumPy", "Scikit-learn", "LLMs", "Hugging Face", "Transformers"],
   },
+  { name: { fr: "Langages", en: "Languages" }, items: ["Dart", "Java", "JS", "C", "SQL", "Python"] },
   { name: { fr: "Bases de données", en: "Databases" }, items: ["MySQL", "PostgreSQL", "MongoDB"] },
   {
     name: { fr: "Outils et méthodes", en: "Tools and methods" },
@@ -605,6 +605,41 @@ export const ui = {
   replay: { fr: "Revoir mon histoire", en: "Replay my story" },
 } satisfies Record<string, Localized>;
 
+/** The assistant in the laptop: src/lib/ask.ts finds the answers in this file. {tech} and {projects} are filled in. */
+export const assistant = {
+  name: { fr: "Posez une question à mon CV", en: "Ask my résumé a question" },
+  screen: { fr: "Une question ?", en: "Ask me!" },
+  intro: { fr: "Projets, compétences, études, disponibilité : posez votre question, je cherche la réponse dans mon CV et mes projets.", en: "Projects, skills, studies, availability: ask away, and I’ll look for the answer in my résumé and projects." },
+  label: { fr: "Votre question", en: "Your question" },
+  ask: { fr: "Demander", en: "Ask" },
+  examples: { fr: "Exemples de questions", en: "Example questions" },
+  searching: { fr: "Recherche en cours", en: "Searching" },
+  sources: { fr: "Ce qui le dit", en: "Where it says so" },
+  match: { fr: "Correspondance", en: "Match" },
+  note: { fr: "{n} extraits comparés à votre question, directement dans votre navigateur (TF-IDF). Ce n’est pas un modèle de langage : rien n’est inventé, rien n’est envoyé.", en: "{n} passages compared with your question, right in your browser (TF-IDF). This isn’t a language model: nothing is made up, nothing is sent." },
+  found: { fr: "Voici ce que j’ai trouvé de plus proche.", en: "Here’s the closest I could find." },
+  nothing: { fr: "Je n’ai rien trouvé là-dessus dans mon CV ni dans mes projets. Le plus simple est de me l’écrire : {email}", en: "I couldn’t find anything about that in my résumé or projects. Your best bet is to email me: {email}" },
+  phone: { fr: "Je ne publie pas mon numéro ici. Écrivez-moi à {email}, je vous le donnerai volontiers.", en: "I don’t share my number here. Email me at {email} and I’ll gladly give it to you." },
+  contact: { fr: "Le plus simple est de m’écrire à {email}, ou de passer par LinkedIn.", en: "The easiest way is to email me at {email}, or find me on LinkedIn." },
+  tech: { fr: "Vous trouverez {tech} dans : {projects}.", en: "You’ll find {tech} in: {projects}." },
+  skill: { fr: "{tech} fait partie de mes compétences.", en: "{tech} is one of my skills." },
+  ai: { fr: "l’IA", en: "AI" },
+  skills: { fr: "Voici mes compétences techniques.", en: "Here are my technical skills." },
+  awards: { fr: "J’ai été classé dans deux concours.", en: "I placed in two competitions." },
+  experience: { fr: "J’ai fait deux stages, tous les deux en développement full stack et en IA.", en: "I’ve done two internships, both in full-stack development and AI." },
+  education: { fr: "Voici mon parcours, du plus récent au plus ancien.", en: "Here’s my education, most recent first." },
+  certifications: { fr: "Voici mes certifications.", en: "Here are my certifications." },
+  languages: { fr: "Je parle trois langues.", en: "I speak three languages." },
+  location: { fr: "J’habite à {place}.", en: "I live in {place}." },
+} satisfies Record<string, Localized>;
+export const questions: Localized[] = [
+  { fr: "Quels projets utilisent l’IA ?", en: "Which projects use AI?" },
+  { fr: "Où avez-vous utilisé le RAG ?", en: "Where have you used RAG?" },
+  { fr: "Quand êtes-vous disponible ?", en: "When are you available?" },
+  { fr: "Comment marche ChestXpert ?", en: "How does ChestXpert work?" },
+  { fr: "Quels stages avez-vous faits ?", en: "What internships have you done?" },
+];
+
 /** The sections under the desk. French and English are written separately here too. */
 export const after = {
   more: { fr: "La suite", en: "Keep going" },
@@ -619,6 +654,8 @@ export const after = {
   seeProject: { fr: "Voir le projet", en: "See the project" },
   skillsTitle: { fr: "Ma boîte à outils", en: "Inside my toolbox" },
   skillsIntro: { fr: "Ce que j’en sors le plus souvent. Un petit coup dessus, et tout ressaute.", en: "What I reach for most often. Give it a tap to shake it." },
+  toolHint: { fr: "Choisissez un outil marqué d’un point pour voir les projets où je l’ai utilisé.", en: "Pick a tool with a dot to see the projects I used it in." },
+  usedIn: { fr: "Projets", en: "Projects" },
   shake: { fr: "Secouer la boîte à outils", en: "Shake the toolbox" },
   backgroundTitle: { fr: "Prochaine escale : ingénieur", en: "Next stop: engineer" },
   backgroundIntro: { fr: "De Monastir à Calais, un diplôme par étape.", en: "Monastir to Calais, one school at a time." },
@@ -642,7 +679,7 @@ export const after = {
 /** Title of the browser tab. */
 export const pageTitle: Localized = {
   fr: `${profile.name} | ${profile.role.fr}`,
-  en: `${profile.name} | Engineering student in computer science, data and AI (EILCO)`,
+  en: `${profile.name} | Engineering student in AI, data and computer science (EILCO)`,
 };
 
 export function text(value: string | Localized, locale: Locale): string {

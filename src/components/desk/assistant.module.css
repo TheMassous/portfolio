@@ -1,0 +1,76 @@
+/* One dot per passage, on the screen of the laptop. */
+.cloud {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 0.55rem 0.35rem;
+  justify-items: center;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.75rem;
+  background: #122f52;
+  overflow: clip;
+}
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-glow);
+  opacity: calc(0.22 + 0.78 * var(--score));
+  transform: scale(calc(0.8 + 0.9 * var(--score)));
+  transition: opacity 0.3s, transform 0.45s cubic-bezier(0.3, 2.2, 0.5, 1);
+  transition-delay: calc(var(--i) * 4ms);
+}
+.cloud[data-searching] .dot {
+  animation: look 0.42s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -53ms);
+}
+@keyframes look {
+  from { opacity: 0.2; }
+  to { opacity: 0.6; }
+}
+.scan {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(to right, transparent 70%, rgb(143 195 220 / 0.55) 99%, #cfe9f5);
+  animation: scan 0.85s ease-in-out both;
+}
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(5%); }
+}
+.bar {
+  flex: none;
+  width: 4.5rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: rgb(30 26 36 / 0.14);
+  overflow: clip;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-ember);
+  transform-origin: 0 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot, .cloud[data-searching] .dot {
+    animation: none;
+    transition: none;
+  }
+  .scan {
+    display: none;
+  }
+}
+/* One row to swipe on small screens, up to the edges of the sheet, so that the answer stays in sight. */
+@media (max-width: 39.99rem), (max-height: 600px) {
+  .examples {
+    flex-wrap: nowrap;
+    margin-inline: -1.25rem;
+    padding: 0.35rem 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
