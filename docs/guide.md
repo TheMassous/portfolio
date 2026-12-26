@@ -24,4 +24,5 @@ Each project opens on the whole screen, with its own animation and its own link:
 
 - **Adding your details:** fill in `details` of the project in `src/content/portfolio.ts`: problem, role, steps, challenge, results and screenshots, in French and English. The entry of ChestXpert shows the format. Empty parts are hidden on the site. With `npm run dev` they appear as dashed boxes, to show where they go.
 - **Screenshots:** put them in `public/projects/<project>/`, then list them in `details.screenshots` with their size in pixels.
+- **Short clip:** put one silent MP4 and one still picture per language in the same folder, then fill in `details.clip`. It plays only while it is on screen, and never by itself with "reduced motion". The entry of GymZ shows the format.
 - **The animations:** one file per project in `src/components/projects/scenes`, with its colors and its timing (`times`, in seconds). The enlarged objects are drawn in `drawings.tsx`.
