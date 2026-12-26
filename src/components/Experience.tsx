@@ -2,6 +2,7 @@
 
 import { useMotionValue, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { After, goToSection } from "@/components/after";
 import { Desk } from "@/components/desk";
 import { Story, storyVars } from "@/components/story/Story";
 import { T } from "@/components/story/timeline";
@@ -12,7 +13,7 @@ import { useLocale } from "@/lib/locale";
 
 const findFootball = () => document.querySelector('#desk [data-object="football"]');
 
-/** The story, then the desk it lands on. */
+/** The story, then the desk it lands on, then everything else. */
 export function Experience() {
   const locale = useLocale();
   const landing = useRef<HTMLDivElement>(null);
@@ -84,10 +85,12 @@ export function Experience() {
             arrival={arrival}
             greeting={skipped ? undefined : story.today[locale]}
             onReplayStory={replay}
+            onContinue={() => goToSection("experience")}
             priority={false}
           />
         </div>
       </div>
+      <After onDesk={skip} onRestart={replay} />
     </div>
   );
 }

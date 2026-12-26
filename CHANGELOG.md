@@ -5,6 +5,7 @@ To return to one, see [docs/going-back.md](docs/going-back.md).
 
 ## Next version
 
+- Four sections under the desk: experience on a football pitch, skills in a toolbox, education as boarding passes, and contact at sunrise. With a menu.
 - Adem waves when the mouse is over him, and a click on him opens his LinkedIn page.
 
 ## v0.1.0 (2026-12-26)

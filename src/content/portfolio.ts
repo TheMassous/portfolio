@@ -406,7 +406,27 @@ export const projects: Project[] = [
   },
 ];
 
+/** The internships, in the section after the desk. Their bullet points are those of the project. */
+export const experiences: { project: ProjectId; company: string; role: Localized; place: Localized; period: Localized }[] = [
+  {
+    project: "vermeg",
+    company: "Vermeg",
+    role: { fr: "Stagiaire développeur full stack et IA", en: "Full-Stack and AI Developer Intern" },
+    place: { fr: "Tunis, Tunisie", en: "Tunis, Tunisia" },
+    period: { fr: "Février à mai 2026", en: "February to May 2026" },
+  },
+  {
+    project: "gymz",
+    company: "9antra.tn – The Bridge",
+    role: { fr: "Stagiaire full stack et IA", en: "Full-Stack and AI Intern" },
+    place: { fr: "Sousse, Tunisie", en: "Sousse, Tunisia" },
+    period: { fr: "Juillet à août 2025", en: "July to August 2025" },
+  },
+];
+
 export interface Education {
+  /** The city, in big letters on its boarding pass. */
+  city: string;
   title: Localized;
   school: string;
   period: Localized;
@@ -419,6 +439,7 @@ export const education: Education[] = [
       fr: "Cycle ingénieur, spécialité informatique",
       en: "Engineering degree in computer science",
     },
+    city: "Calais",
     school: "École d’Ingénieurs du Littoral Côte d’Opale (EILCO), Calais",
     period: { fr: "septembre 2026 – aujourd’hui", en: "September 2026 – present" },
     notes: [
@@ -433,6 +454,7 @@ export const education: Education[] = [
       fr: "Licence en sciences de l’informatique, génie logiciel",
       en: "Bachelor’s degree in computer science (software engineering)",
     },
+    city: "Sousse",
     school: "Institut Supérieur des Sciences Appliquées et de Technologie de Sousse (ISSAT Sousse)",
     period: { fr: "septembre 2023 – juin 2026", en: "September 2023 – June 2026" },
     notes: [
@@ -447,6 +469,7 @@ export const education: Education[] = [
       fr: "Baccalauréat en sciences de l’informatique",
       en: "High school diploma (baccalauréat) in computer science",
     },
+    city: "Monastir",
     school: "Lycée Secondaire Bekalta, Monastir",
     period: { fr: "septembre 2022 – juin 2023", en: "September 2022 – June 2023" },
     notes: [
@@ -484,10 +507,10 @@ export const certifications: Certification[] = [
   },
 ];
 
-export const languages: { name: Localized; level: Localized }[] = [
-  { name: { fr: "Français", en: "French" }, level: { fr: "B2 avancé (TCF)", en: "Advanced B2 (TCF)" } },
-  { name: { fr: "Anglais", en: "English" }, level: { fr: "IELTS 7.5", en: "IELTS 7.5" } },
-  { name: { fr: "Arabe", en: "Arabic" }, level: { fr: "Langue maternelle", en: "Native" } },
+export const languages: { name: Localized; level: Localized; hello: string; code: string }[] = [
+  { name: { fr: "Français", en: "French" }, level: { fr: "B2 avancé (TCF)", en: "Advanced B2 (TCF)" }, hello: "Bonjour !", code: "fr" },
+  { name: { fr: "Anglais", en: "English" }, level: { fr: "IELTS 7.5", en: "IELTS 7.5" }, hello: "Hello!", code: "en" },
+  { name: { fr: "Arabe", en: "Arabic" }, level: { fr: "Langue maternelle", en: "Native" }, hello: "مرحبا!", code: "ar" },
 ];
 
 export const skills: { name: Localized; items: string[] }[] = [
@@ -580,6 +603,40 @@ export const ui = {
   lampOn: { fr: "Allumer la lampe", en: "Turn on the lamp" },
   linkedin: { fr: "LinkedIn d’Adem (nouvel onglet)", en: "Adem’s LinkedIn (new tab)" },
   replay: { fr: "Revoir mon histoire", en: "Replay my story" },
+} satisfies Record<string, Localized>;
+
+/** The sections under the desk. French and English are written separately here too. */
+export const after = {
+  more: { fr: "La suite", en: "Keep going" },
+  nav: { fr: "Sections de la page", en: "Page sections" },
+  desk: { fr: "Bureau", en: "Desk" },
+  experience: { fr: "Expérience", en: "Experience" },
+  skills: { fr: "Compétences", en: "Skills" },
+  background: { fr: "Formation", en: "Education" },
+  contact: { fr: "Contact", en: "Contact" },
+  experienceTitle: { fr: "Mes premiers matchs en entreprise", en: "My first matches in the real world" },
+  experienceIntro: { fr: "Deux stages, du terrain, et le ballon toujours au pied.", en: "Two internships, real projects, and a ball never too far away." },
+  seeProject: { fr: "Voir le projet", en: "See the project" },
+  skillsTitle: { fr: "Ma boîte à outils", en: "Inside my toolbox" },
+  skillsIntro: { fr: "Ce que j’en sors le plus souvent. Un petit coup dessus, et tout ressaute.", en: "What I reach for most often. Give it a tap to shake it." },
+  shake: { fr: "Secouer la boîte à outils", en: "Shake the toolbox" },
+  backgroundTitle: { fr: "Prochaine escale : ingénieur", en: "Next stop: engineer" },
+  backgroundIntro: { fr: "De Monastir à Calais, un diplôme par étape.", en: "Monastir to Calais, one school at a time." },
+  boarding: { fr: "Carte d’embarquement", en: "Boarding pass" },
+  certificate: { fr: "Voir le certificat", en: "View certificate" },
+  contactTitle: { fr: "On fait équipe ?", en: "Shall we team up?" },
+  copy: { fr: "Copier l’adresse", en: "Copy address" },
+  copied: { fr: "Adresse copiée", en: "Address copied" },
+  yourName: { fr: "Votre nom", en: "Your name" },
+  yourMessage: { fr: "Votre message", en: "Your message" },
+  messageHint: { fr: "Une alternance, un projet, une question…", en: "An apprenticeship, a project, a question…" },
+  send: { fr: "Préparer l’e-mail", en: "Write the email" },
+  sendNote: { fr: "Votre messagerie s’ouvre avec le message prêt à partir. Rien n’est enregistré ici.", en: "This opens your email app with the message ready to send. Nothing is stored here." },
+  sentTitle: { fr: "À vous d’appuyer sur Envoyer !", en: "Now just hit send!" },
+  sentNote: { fr: "Votre message vous attend dans votre messagerie. Rien ne s’est ouvert ? Écrivez-moi directement à", en: "Your message is waiting in your email app. Nothing opened? Write to me directly at" },
+  edit: { fr: "Modifier le message", en: "Edit the message" },
+  subject: { fr: "Message depuis votre portfolio", en: "Message from your portfolio" },
+  restart: { fr: "Revenir au début", en: "Back to the start" },
 } satisfies Record<string, Localized>;
 
 /** Title of the browser tab. */
