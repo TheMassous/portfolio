@@ -5,6 +5,7 @@ To return to one, see [docs/going-back.md](docs/going-back.md).
 
 ## Next version
 
+- The ChestXpert and Twitter pages are complete: role, hardest part, results and screenshots.
 - New README with pictures. The technical notes are now in docs/guide.md.
 - The Vermeg page is complete: role, hardest part, results and screenshots.
 - Ready to go online at adem-massous.dev: link previews, sitemap and robots files. The original pictures of the room are no longer public.

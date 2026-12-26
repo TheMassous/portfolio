@@ -273,7 +273,10 @@ export const projects: Project[] = [
         fr: "Quand les radios s’accumulent, les cas urgents doivent passer en premier. ChestXpert propose un ordre de priorité, et le radiologue garde la décision finale. C’est un projet éducatif, pas un dispositif médical.",
         en: "When X-rays pile up, urgent cases should come first. ChestXpert suggests a priority order, and the radiologist makes the final call. It is an educational project, not a medical device.",
       },
-      role: { fr: "", en: "" },
+      role: {
+        fr: "J’ai développé l’application web et son API autour de deux modèles préentraînés : un Vision Transformer, qui détecte la pneumonie, et BioGPT, pour le rapport.",
+        en: "I built the web app and its API around two pretrained models: a Vision Transformer that detects pneumonia, and BioGPT for the report.",
+      },
       steps: [
         {
           fr: "L’utilisateur se connecte, choisit un patient et envoie une radio.",
@@ -296,11 +299,51 @@ export const projects: Project[] = [
           en: "The radiologist approves or rejects the result, and can then generate the PDF report.",
         },
       ],
-      challenge: { fr: "", en: "" },
-      // { value: "", label: { fr: "", en: "" } },
-      results: [],
-      // { src: "/projects/chestxpert/accueil.webp", width: 1600, height: 900, alt: { fr: "", en: "" } },
-      screenshots: [],
+      challenge: {
+        fr: "Montrer pourquoi le modèle décide. La carte d’attention aide, mais elle s’allume parfois sur les bords de l’image. C’est donc toujours le radiologue qui a le dernier mot.",
+        en: "Showing why the model decides. The attention map helps, but it sometimes lights up the edges of the image, so the radiologist always has the final say.",
+      },
+      // The app's model on the 624 test images of hf-vision/chest-xray-pneumonia: 595 correct, 377 of 390 pneumonia cases found.
+      results: [
+        {
+          value: { fr: "95,4 %", en: "95.4%" },
+          label: { fr: "de bonnes réponses sur 624 radios de test publiques", en: "correct on 624 public test X-rays" },
+        },
+        {
+          value: { fr: "377 sur 390", en: "377 of 390" },
+          label: { fr: "cas de pneumonie détectés sur ces radios", en: "pneumonia cases found in those X-rays" },
+        },
+      ],
+      // X-rays: Kermany et al., CC BY 4.0. The license asks for the credit to stay visible.
+      screenshots: [
+        {
+          src: "/projects/chestxpert/analyse.webp",
+          width: 1254,
+          height: 1081,
+          alt: {
+            fr: "Une radio, sa carte d’attention et la validation du radiologue. Radio : Kermany et al., CC BY 4.0, colorée par l’application",
+            en: "An X-ray, its attention map and the radiologist’s validation. X-ray: Kermany et al., CC BY 4.0, colored by the app",
+          },
+        },
+        {
+          src: "/projects/chestxpert/tableau-de-bord.webp",
+          width: 1360,
+          height: 1085,
+          alt: {
+            fr: "Le tableau de bord : les cas critiques en premier, avec des patients fictifs",
+            en: "The dashboard: critical cases first, with made-up patients",
+          },
+        },
+        {
+          src: "/projects/chestxpert/rapport.webp",
+          width: 1200,
+          height: 897,
+          alt: {
+            fr: "Le début du rapport PDF, avec la radio et sa carte d’attention. Radio : Kermany et al., CC BY 4.0",
+            en: "The top of the PDF report, with the X-ray and its attention map. X-ray: Kermany et al., CC BY 4.0",
+          },
+        },
+      ],
     },
   },
   {
@@ -333,7 +376,10 @@ export const projects: Project[] = [
         fr: "Les réseaux sociaux produisent chaque jour des millions de messages, impossibles à lire un par un. Le but est de reconnaître automatiquement si un tweet en anglais est positif, neutre ou négatif.",
         en: "Social networks produce millions of messages a day, far too many to read one by one. The goal is to tell automatically whether an English tweet is positive, neutral or negative.",
       },
-      role: { fr: "", en: "" },
+      role: {
+        fr: "J’ai préparé les données et comparé les modèles avec Spark, puis développé l’API, la page web et l’installation avec Docker.",
+        en: "I prepared the data and compared the models with Spark, then built the API, the web page and the Docker setup.",
+      },
       steps: [
         {
           fr: "Spark nettoie les tweets : liens, mentions, hashtags, chiffres et ponctuation sont retirés.",
@@ -356,19 +402,39 @@ export const projects: Project[] = [
           en: "In the web interface, you type a tweet and the API returns its sentiment, with a probability for each class.",
         },
       ],
-      challenge: { fr: "", en: "" },
+      challenge: {
+        fr: "Distinguer les tweets neutres des autres. Le nettoyage retire aussi le mot « not » : pour les modèles, « happy » et « not happy » deviennent identiques.",
+        en: "Telling neutral tweets apart from the others. Cleaning also removes the word “not,” so “happy” and “not happy” look the same to the models.",
+      },
       // From spark-notebooks/02_classification.ipynb. Always answering "neutral" would give 2,282 / 5,465 = 42%.
       results: [
         { value: { fr: "27 472", en: "27,472" }, label: { fr: "tweets analysés", en: "tweets analyzed" } },
         {
           value: { fr: "60 %", en: "60%" },
           label: {
-            fr: "de bonnes réponses sur trois classes (42 % en répondant toujours « neutre »)",
-            en: "correct across three classes (42% by always answering “neutral”)",
+            fr: "de bonnes réponses avec Spark, sur trois classes (42 % en répondant toujours « neutre »)",
+            en: "correct with Spark, across three classes (42% by always answering “neutral”)",
+          },
+        },
+        // train_model.py: 61.7% to 62.2%, it changes a little with each training.
+        {
+          value: { fr: "≈ 62 %", en: "≈ 62%" },
+          label: {
+            fr: "de bonnes réponses avec le modèle de l’application web (Word2Vec et Random Forest)",
+            en: "correct with the web app’s model (Word2Vec and Random Forest)",
           },
         },
       ],
       screenshots: [
+        {
+          src: "/projects/twitter/application.webp",
+          width: 1160,
+          height: 1114,
+          alt: {
+            fr: "L’application web : un tweet classé positif, avec la probabilité de chaque classe",
+            en: "The web app: a tweet labeled positive, with the probability of each class",
+          },
+        },
         {
           src: "/projects/twitter/mots-positifs.webp",
           width: 1181,
