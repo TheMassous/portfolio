@@ -20,7 +20,7 @@ const cut = (points: [number, number][]) => polygon(points.map(([x, y]) => `${x.
 const GLASS = { "--glass": cut(LAYOUT.landscape.glass), "--tall-glass": cut(LAYOUT.portrait.glass) } as CSSProperties;
 
 /** The story without movement, for people who ask for less of it. */
-export function Stills({ onSkip }: { onSkip: () => void }) {
+export function Stills({ onSkip, onHome }: { onSkip: () => void; onHome: () => void }) {
   const locale = useLocale();
   const frame = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -45,7 +45,7 @@ export function Stills({ onSkip }: { onSkip: () => void }) {
     <div className={`bg-night ${styles.stills}`}>
       <Still text={story.computer[locale]}>
         <ComputerScene dark={0} glow={1} />
-        <TopBar onSkip={onSkip} />
+        <TopBar onSkip={onSkip} onHome={onHome} />
       </Still>
       <Still text={story.ball[locale]}>
         <PitchScene shadow={1} plane={pitchPlane(0.22)} still />

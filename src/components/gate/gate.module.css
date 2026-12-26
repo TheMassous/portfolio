@@ -1,0 +1,465 @@
+/*
+ * Everything follows three numbers set by Gate.tsx: --seam, where the two sides
+ * meet (0 to 1), and --story / --desk, how much each one is in focus (0 to 1).
+ * Side by side in landscape, one above the other in portrait.
+ */
+.stage {
+  --lean: 7deg;
+  /* tan(--lean) */
+  --slope: 0.1228;
+  /* How far each scene still is from its place in the real page: 1 in the middle, 0 when it fills the screen. */
+  --story-off: max(0, (0.95 - var(--seam)) / 0.45);
+  --desk-off: max(0, (var(--seam) - 0.05) / 0.45);
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* The scenes. In the middle, moved so that the boy and Adem stand in their half. */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+.storyScene {
+  transform: translate(calc(-27cqw * var(--story-off) - 9px * var(--dx)), calc(-6px * var(--dy))) scale(calc(1 + 0.03 * min(1, var(--story-off))));
+}
+.deskScene {
+  transform: translate(calc(3cqw * var(--desk-off) - 9px * var(--dx)), calc(-6px * var(--dy))) scale(calc(1 + 0.03 * min(1, var(--desk-off))));
+}
+.storySoft {
+  opacity: calc(1 - var(--story));
+}
+.deskSoft {
+  opacity: calc(1 - var(--desk));
+}
+
+/* A leaning door, with its content put upright again. */
+.door {
+  position: absolute;
+  /* Past the edges of the screen, where its own edges would show as a faint line. */
+  --past: 4px;
+  top: calc(-1 * var(--past));
+  left: 0;
+  width: 135%;
+  height: calc(100% + 2 * var(--past));
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: translateX(calc(var(--seam) * 100cqw)) skewX(calc(-1 * var(--lean)));
+  will-change: transform;
+}
+.doorway {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.upright {
+  position: absolute;
+  top: var(--past);
+  left: 0;
+  width: 100cqw;
+  height: 100cqh;
+  transform-origin: 0 50%;
+  /* No will-change here: nested layers leave a faint dotted line. */
+  transform: skewX(var(--lean)) translateX(calc(var(--seam) * -100cqw));
+}
+.jamb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7px;
+  background: linear-gradient(to right, #1e1a24 2px, #f7ecd7 2px 5px, #1e1a24 5px);
+}
+.doorShadow {
+  position: absolute;
+  inset: 0 auto 0 -4.5rem;
+  width: 4.5rem;
+  background: linear-gradient(to left, rgb(5 11 28 / 0.6), transparent);
+}
+
+/* One side: all of it is the button. */
+.choice {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  cursor: pointer;
+  outline: none;
+  color: var(--color-paper);
+}
+/* Night at the top and the bottom, where the words are. */
+.choice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(5 11 28 / 0.92), rgb(5 11 28 / 0.68) 24%, transparent 48%),
+    linear-gradient(to bottom, rgb(5 11 28 / 0.72), transparent 30%);
+  transition: opacity 0.4s;
+}
+/* The other side has the attention. */
+.choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #050b1c;
+  opacity: calc(0.5 * var(--desk));
+}
+.choice[data-side="desk"]::after {
+  opacity: calc(0.5 * var(--story));
+}
+.label {
+  position: absolute;
+  bottom: clamp(1.25rem, 6cqh, 3.5rem);
+  left: clamp(1rem, 4cqw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(25rem, 33cqw);
+  text-align: left;
+}
+.label[data-label="desk"] {
+  left: auto;
+  right: clamp(1rem, 4cqw, 4.5rem);
+  align-items: flex-end;
+  text-align: right;
+}
+.choiceTitle {
+  font-size: clamp(1.75rem, 3.6cqw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.choiceText {
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 1.35cqw, 1.25rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.action {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  margin-top: 1.1rem;
+  padding: 0 1.25rem;
+  border: 2px solid #1e1a24;
+  border-radius: 0.5rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.action::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0.35rem;
+  background: var(--color-glow);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.label[data-active] .action::before {
+  opacity: 1;
+}
+.stage:has([data-side="story"]:focus-visible) [data-label="story"] .action,
+.stage:has([data-side="desk"]:focus-visible) [data-label="desk"] .action {
+  outline: 3px solid var(--color-glow);
+  outline-offset: 4px;
+}
+.arrow {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  transition: transform 0.3s;
+}
+.label[data-label="story"] .arrow {
+  rotate: 180deg;
+}
+.label[data-label="desk"] .action {
+  flex-direction: row-reverse;
+}
+.label[data-active] .arrow {
+  transform: translateX(4px);
+}
+
+/* The name, cut in two by the seam and carried along with it. */
+.furniture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.furniture > [role="group"] {
+  pointer-events: auto;
+}
+.title {
+  position: absolute;
+  top: clamp(1rem, 4.5cqh, 3rem);
+  left: 0;
+  /* The seam leans: this is where it passes at the height of the name. */
+  transform: translateX(calc(var(--seam) * 100cqw + 41cqh * var(--slope)));
+}
+.name {
+  font-size: clamp(2.25rem, 6.4cqw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.name span {
+  position: absolute;
+  top: 0;
+  left: 0.24em;
+}
+.name span:first-child {
+  left: auto;
+  right: 0.2em;
+}
+.role {
+  position: absolute;
+  top: 1.1rem;
+  left: clamp(1rem, 2cqw, 2rem);
+  max-width: min(16rem, 19cqw);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.question {
+  position: absolute;
+  top: calc(50cqh - 7.25rem);
+  left: 0;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid #1e1a24;
+  border-radius: 0.6rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: clamp(1rem, 1.3cqw, 1.25rem);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(calc(var(--seam) * 100cqw + 5.5rem * var(--slope))) translateX(-50%);
+}
+
+/* The ball between the two rolls with the seam. */
+.handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  touch-action: none;
+  cursor: grab;
+  transform: translate(calc(var(--seam) * 100cqw), 50cqh) translate(-50%, -50%);
+  will-change: transform;
+}
+.handle:active {
+  cursor: grabbing;
+}
+.ball {
+  width: clamp(3.5rem, 6cqw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 10px rgb(5 11 28 / 0.55));
+  transform: rotate(calc((var(--seam) - 0.5) * 5turn));
+}
+.chevron {
+  width: 1.75rem;
+  fill: none;
+  stroke: var(--color-paper);
+  filter: drop-shadow(0 1px 3px rgb(5 11 28 / 0.9));
+  animation: beckon 1.8s ease-in-out infinite;
+}
+.chevron[data-active] {
+  stroke: var(--color-glow);
+}
+.before {
+  rotate: 180deg;
+}
+@keyframes beckon {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* A side is chosen: its scene is all that stays. */
+[data-gate="leaving"] .furniture,
+[data-gate="leaving"] .choice::before {
+  opacity: 0;
+}
+
+@media (orientation: portrait) {
+  .stage {
+    --lean: 5deg;
+    --slope: 0.0875;
+  }
+  .storyScene {
+    transform: translateY(calc(-36cqh * var(--story-off))) scale(calc(1 + 0.03 * min(1, var(--story-off))));
+  }
+  .deskScene {
+    transform: translateY(calc(23cqh * var(--desk-off))) scale(calc(1 + 0.03 * min(1, var(--desk-off))));
+  }
+  .door {
+    --past: 0px;
+    width: 100%;
+    height: 135%;
+    transform-origin: 50% 0;
+    transform: translateY(calc(var(--seam) * 100cqh)) skewY(calc(-1 * var(--lean)));
+  }
+  .upright {
+    transform-origin: 50% 0;
+    transform: skewY(var(--lean)) translateY(calc(var(--seam) * -100cqh));
+  }
+  .jamb {
+    inset: 0 0 auto;
+    width: auto;
+    height: 7px;
+    background: linear-gradient(to bottom, #1e1a24 2px, #f7ecd7 2px 5px, #1e1a24 5px);
+  }
+  .doorShadow {
+    inset: -3rem 0 auto;
+    width: auto;
+    height: 3rem;
+    background: linear-gradient(to top, rgb(5 11 28 / 0.6), transparent);
+  }
+  .choice[data-side="story"]::before {
+    background:
+      linear-gradient(to bottom, rgb(5 11 28 / 0.8), transparent 24%),
+      linear-gradient(to bottom, transparent 22%, rgb(5 11 28 / 0.85) 46%);
+  }
+  .choice[data-side="desk"]::before {
+    background: linear-gradient(to top, rgb(5 11 28 / 0.9), rgb(5 11 28 / 0.6) 18%, transparent 34%);
+  }
+  /* The words on the left and the arrow on the right, to leave room for the boy. */
+  .label,
+  .label[data-label="desk"] {
+    left: 1.125rem;
+    right: 1.125rem;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+  }
+  .label[data-label="story"] {
+    bottom: calc(50cqh + 4rem);
+  }
+  .choiceText {
+    margin-top: 0.25rem;
+    line-height: 1.3;
+  }
+  .action {
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .label[data-label="story"] .arrow {
+    rotate: -90deg;
+  }
+  .label[data-label="desk"] .arrow {
+    rotate: 90deg;
+  }
+  .title {
+    top: 1rem;
+    left: 1.125rem;
+    transform: none;
+  }
+  .name {
+    font-size: clamp(2rem, 11cqw, 5rem);
+    line-height: 0.95;
+  }
+  .name span,
+  .name span:first-child {
+    position: static;
+    display: block;
+  }
+  .role {
+    top: calc(1.5rem + 1.9 * clamp(2rem, 11cqw, 5rem));
+    left: 1.125rem;
+    max-width: min(24rem, 70cqw);
+  }
+  .question {
+    display: none;
+  }
+  .handle {
+    flex-direction: column;
+    transform: translate(50cqw, calc(var(--seam) * 100cqh)) translate(-50%, -50%);
+  }
+  .chevron {
+    width: 1.5rem;
+  }
+  .before {
+    rotate: -90deg;
+  }
+  .after {
+    rotate: 90deg;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 600px) {
+  .name {
+    font-size: 8cqw;
+    line-height: 1;
+  }
+  .name span,
+  .name span:first-child {
+    display: inline-block;
+  }
+  .name span:first-child {
+    margin-right: 0.24em;
+  }
+  .role {
+    top: calc(1.5rem + 8cqw);
+    max-width: none;
+  }
+}
+@media (orientation: portrait) and (max-height: 640px) {
+  .choiceText {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .action {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .action::before {
+    border-radius: 50%;
+  }
+  .action span {
+    display: none;
+  }
+}
+
+/* Phones held sideways. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .role,
+  .choiceText {
+    display: none;
+  }
+  .title {
+    top: 0.75rem;
+  }
+  .action {
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+  }
+  .label {
+    bottom: 0.75rem;
+  }
+  .question {
+    top: calc(50cqh - 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    animation: none;
+  }
+}

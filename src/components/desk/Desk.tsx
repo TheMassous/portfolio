@@ -3,7 +3,9 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { after, assistant, profile, projects, story, text, ui, type ProjectId } from "@/content/portfolio";
+import { createPortal } from "react-dom";
+import { after, assistant, profile, projects, room, story, text, ui, type ProjectId } from "@/content/portfolio";
+import { HomeButton } from "@/components/HomeButton";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ProjectPage } from "@/components/projects/ProjectPage";
 import { projectInLink } from "@/components/projects/links";
@@ -17,9 +19,12 @@ import { Panel } from "./Panel";
 import { PanelContent, viewTitle } from "./PanelContent";
 import { Room } from "./Room";
 import type { ObjectId } from "./art";
+import { useMusic } from "./right/music";
+import { RightRoom } from "./right/RightRoom";
 import { objects, type Action, type Page, type View } from "./scene";
 import { LaptopScreen, PhoneScreen } from "./Screens";
 import { SpeechBubble } from "./SpeechBubble";
+import { TurnButton } from "./TurnButton";
 import styles from "./desk.module.css";
 
 /** On touch screens there is no hover, so the object reacts for this long before its panel opens. */
@@ -32,6 +37,8 @@ const pageOf = (id: ProjectId): Page => objects.flatMap(({ id: object, opens }) 
 interface Props {
   /** Called by the football. */
   onReplayStory?: () => void;
+  /** Back to the first page. Without it, no button. */
+  onHome?: () => void;
   /** Goes to what is under the desk. Without it, no button. */
   onContinue?: () => void;
   /** False until the story is over: the desk is still being set up, and nobody speaks. */
@@ -44,7 +51,7 @@ interface Props {
   priority?: boolean;
 }
 
-export function Desk({ onReplayStory, onContinue, active = true, arrival, greeting: customGreeting, priority = true }: Props) {
+export function Desk({ onReplayStory, onHome, onContinue, active = true, arrival, greeting: customGreeting, priority = true }: Props) {
   const locale = useLocale();
   const [open, setOpen] = useState<{ view: View; origin: { x: number; y: number } } | null>(null);
   /** The project whose page is open. */
@@ -56,10 +63,23 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
   const [tapped, setTapped] = useState<ObjectId | null>(null);
   const [greeting, setGreeting] = useState(false);
   const [lampOn, setLampOn] = useState(true);
+  /** Which way the visitor looks: at the desk, or at the right side of the room. */
+  const [right, setRight] = useState(false);
+  /** The ceiling light: its switch is on the right side, and it lights both. */
+  const [ceiling, setCeiling] = useState(false);
+  /** The desk has been reached: the pictures of the other side can come. */
+  const [reached, setReached] = useState(false);
+  if (active && !reached) setReached(true);
+  // The story ends on the desk, not beside it.
+  if (!active && right) setRight(false);
+  if (!active && ceiling) setCeiling(false);
+  const music = useMusic(active);
   /** Something was opened before Adem could speak: he stays quiet. */
   const busy = useRef(false);
   const tapTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const opener = useRef<HTMLButtonElement | null>(null);
+  /** The last button was pressed with the keyboard, not with the mouse or a finger. */
+  const keyboard = useRef(false);
 
   const custom = customGreeting !== undefined;
   useEffect(() => {
@@ -86,6 +106,12 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
 
   useEffect(() => () => clearTimeout(tapTimer.current), []);
 
+  /** What was closed gives the focus back. Without a keyboard, only the place where Tab continues: no ring, no name. */
+  function giveBack() {
+    opener.current?.focus({ preventScroll: true });
+    if (!keyboard.current) opener.current?.blur();
+  }
+
   const close = useCallback(() => {
     setOpen(null);
     setTapped(null);
@@ -97,6 +123,7 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
     setOpen(null);
     setTapped(null);
     setGreeting(false);
+    setRight(false);
     setAway((others) => [...others, next.object]);
     setPage(next);
   }, []);
@@ -197,44 +224,67 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
           id="desk"
           tabIndex={-1}
           aria-label={ui.deskLabel[locale]}
+          onClickCapture={(event) => {
+            keyboard.current = event.detail === 0;
+          }}
           className="relative grid min-h-svh place-items-center overflow-clip bg-night text-paper outline-none"
         >
-          <m.div className={styles.room} style={{ transform: roomMove, "--drift": drift.x } as MotionStyle} data-lamp={lampOn ? "on" : "off"} data-arriving={arriving || undefined}>
-            <Room priority={priority} />
-            {objects.map(({ id }) => (
-              <Hole key={id} id={id} opacity={away.includes(id) ? 1 : 0} loading={priority ? "eager" : "lazy"} />
-            ))}
-            <Adem locale={locale} loading={priority ? "eager" : "lazy"} />
-            <LampSwitch on={lampOn} locale={locale} onToggle={() => setLampOn((on) => !on)} />
-            {objects.map((object) => (
-              <DeskObject
-                key={object.id}
-                object={object}
-                name={text(object.name, locale)}
-                missing={away.includes(object.id)}
-                loading={priority ? "eager" : "lazy"}
-                active={tapped === object.id}
-                screen={active && (object.id === "laptop" ? <LaptopScreen text={assistant.screen[locale]} /> : object.id === "phone" && <PhoneScreen />)}
-                onSelect={(button, touch) => {
-                  const direct = object.opens.kind === "replay" || object.opens.kind === "project";
-                  if (touch && !direct) tap(object.id, object.opens, button);
-                  else select(object.opens, button, object.id);
-                }}
-              />
-            ))}
-            {arrival && <Arrival time={arrival} />}
-            <SpeechBubble text={customGreeting ?? story.today[locale]} visible={greeting} />
-          </m.div>
+          <div className={styles.side} data-turned={right || undefined} data-still={!active || undefined} inert={right}>
+            <m.div className={styles.room} style={{ transform: roomMove, "--drift": drift.x } as MotionStyle} data-lamp={lampOn ? "on" : "off"} data-arriving={arriving || undefined}>
+              <Room priority={priority} />
+              {objects.map(({ id }) => (
+                <Hole key={id} id={id} opacity={away.includes(id) ? 1 : 0} loading={priority ? "eager" : "lazy"} />
+              ))}
+              <Adem locale={locale} loading={priority ? "eager" : "lazy"} />
+              <LampSwitch on={lampOn} locale={locale} onToggle={() => setLampOn((on) => !on)} />
+              {objects.map((object) => (
+                <DeskObject
+                  key={object.id}
+                  object={object}
+                  name={text(object.name, locale)}
+                  missing={away.includes(object.id)}
+                  loading={priority ? "eager" : "lazy"}
+                  active={tapped === object.id}
+                  screen={active && (object.id === "laptop" ? <LaptopScreen text={assistant.screen[locale]} /> : object.id === "phone" && <PhoneScreen />)}
+                  onSelect={(button, touch) => {
+                    const direct = object.opens.kind === "replay" || object.opens.kind === "project";
+                    if (touch && !direct) tap(object.id, object.opens, button);
+                    else select(object.opens, button, object.id);
+                  }}
+                />
+              ))}
+              {arrival && <Arrival time={arrival} />}
+              <div aria-hidden data-on={ceiling || undefined} className={styles.ceiling} />
+              <SpeechBubble text={customGreeting ?? story.today[locale]} visible={greeting && !right} />
+            </m.div>
+          </div>
+          {reached && (
+            <div role="group" aria-label={room.label[locale]} className={`${styles.side} ${styles.rightSide}`} data-turned={right || undefined} data-still={!active || undefined} inert={!right}>
+              <RightRoom locale={locale} music={music} light={ceiling} onLight={() => setCeiling(!ceiling)} move={roomMove} onOpen={(view, button) => select(view, button)} />
+            </div>
+          )}
 
           <div className={styles.controls} data-arriving={arriving || undefined}>
-            <header className="pointer-events-none absolute top-0 left-0 max-w-[min(26rem,68%)] p-4 sm:p-6 short:max-w-[34%] short:p-2">
+            <header data-hidden={right || undefined} className="pointer-events-none absolute top-0 left-0 transition-opacity duration-300 data-hidden:opacity-0 max-w-[min(26rem,calc(100%-9.5rem))] p-4 sm:p-6 short:max-w-[34%] short:p-2">
               <h1 className="text-xl leading-tight font-bold sm:text-2xl short:text-base">
                 {profile.name}
               </h1>
               <p className="text-sm leading-snug text-paper/90 short:sr-only">{profile.role[locale]}</p>
             </header>
 
-            <LanguageSwitch className="absolute top-3 right-3 z-30 short:top-auto short:bottom-1" />
+            <div className="absolute top-3 right-3 z-30 flex gap-2 short:top-auto short:bottom-1">
+              {onHome && <HomeButton onClick={onHome} />}
+              <LanguageSwitch />
+            </div>
+
+            <TurnButton
+              right={right}
+              locale={locale}
+              onTurn={() => {
+                setGreeting(false);
+                setRight(!right);
+              }}
+            />
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center gap-2 p-4 short:p-1">
               <button
@@ -261,10 +311,25 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
           </div>
         </section>
 
+        {/* The music goes on when the speaker is out of sight: this stops it from anywhere. */}
+        {music.playing &&
+          !right &&
+          createPortal(
+            <button
+              type="button"
+              onClick={music.toggle}
+              className="fixed bottom-4 left-4 z-40 flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-ink bg-paper px-3 text-sm font-bold text-ink hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-glow portrait:bottom-36"
+            >
+              <span aria-hidden>♪</span>
+              {room.stop[locale]}
+            </button>,
+            document.body,
+          )}
+
         <AnimatePresence
           onExitComplete={() => {
             setAway(page ? [page.object] : []);
-            if (!page) opener.current?.focus({ preventScroll: true });
+            if (!page) giveBack();
           }}
         >
           {page && project && (
@@ -282,7 +347,7 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
         <AnimatePresence
           onExitComplete={() => {
             // Not when the panel made way for the page of a project.
-            if (!page) opener.current?.focus({ preventScroll: true });
+            if (!page) giveBack();
           }}
         >
           {open && (
@@ -292,6 +357,7 @@ export function Desk({ onReplayStory, onContinue, active = true, arrival, greeti
               closeLabel={ui.close[locale]}
               origin={open.origin}
               onClose={close}
+              wide={open.view.kind === "certificate" || open.view.kind === "cv"}
             >
               <PanelContent view={open.view} locale={locale} onProject={(id) => openPage(pageOf(id))} />
             </Panel>

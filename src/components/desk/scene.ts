@@ -1,8 +1,8 @@
-import { assistant, projects, ui, type Localized, type ProjectId } from "@/content/portfolio";
+import { assistant, projects, ui, type CertificateId, type Localized, type ProjectId } from "@/content/portfolio";
 import type { ObjectId } from "./art";
 
 /** What a panel shows. */
-export type View = { kind: "about" } | { kind: "contact" } | { kind: "all" } | { kind: "assistant" };
+export type View = { kind: "about" } | { kind: "contact" } | { kind: "all" } | { kind: "assistant" } | { kind: "certificate"; id: CertificateId } | { kind: "cv" };
 export type Action = View | { kind: "project"; id: ProjectId } | { kind: "replay" };
 /** The page of a project, and the object it comes from. */
 export interface Page {
@@ -18,6 +18,8 @@ export interface SceneObject {
   opens: Action;
   /** On hover, focus or tap: rise above its shadow, or light up in place. */
   reaction: "lift" | "glow";
+  /** Where its signal blinks, in % of the object: [x, y] in landscape, then in portrait. Only on projects. */
+  signal?: { wide: [number, number]; tall: [number, number] };
 }
 
 /** Shadows and glows reach this far past their object, in %. Same value as PAD in scripts/build-scene.mjs. */
@@ -34,13 +36,13 @@ function project(id: ProjectId): Pick<SceneObject, "name" | "opens"> {
  */
 export const objects: SceneObject[] = [
   { id: "laptop", name: assistant.name, opens: { kind: "assistant" }, reaction: "glow" },
-  { id: "dumbbell", ...project("gymz"), reaction: "lift" },
-  { id: "phone", ...project("vermeg"), reaction: "lift" },
-  { id: "xray", ...project("chestxpert"), reaction: "glow" },
+  { id: "dumbbell", ...project("gymz"), reaction: "lift", signal: { wide: [50, 48], tall: [50, 48] } },
+  { id: "phone", ...project("vermeg"), reaction: "lift", signal: { wide: [72, 74], tall: [80, 24] } },
+  { id: "xray", ...project("chestxpert"), reaction: "glow", signal: { wide: [70, 56], tall: [68, 56] } },
   { id: "frame", name: ui.frameName, opens: { kind: "about" }, reaction: "glow" },
-  { id: "wizard-hat", ...project("teachini"), reaction: "lift" },
-  { id: "bird", ...project("twitter"), reaction: "lift" },
-  { id: "blocks", ...project("english"), reaction: "glow" },
+  { id: "wizard-hat", ...project("teachini"), reaction: "lift", signal: { wide: [48, 58], tall: [48, 58] } },
+  { id: "bird", ...project("twitter"), reaction: "lift", signal: { wide: [48, 66], tall: [48, 66] } },
+  { id: "blocks", ...project("english"), reaction: "glow", signal: { wide: [50, 72], tall: [50, 72] } },
   { id: "envelope", name: ui.contact, opens: { kind: "contact" }, reaction: "lift" },
   { id: "football", name: ui.replay, opens: { kind: "replay" }, reaction: "lift" },
 ];

@@ -9,6 +9,8 @@ interface Props {
   /** Centre of the object it grows out of, in viewport pixels. */
   origin: { x: number; y: number };
   onClose: () => void;
+  /** For pictures, which need more room than text. */
+  wide?: boolean;
   children: ReactNode;
 }
 
@@ -16,7 +18,7 @@ interface Props {
  * A native modal <dialog>: the browser keeps focus inside and the page behind
  * inert. It fills the screen; the visible sheet is the panel inside it.
  */
-export function Panel({ title, closeLabel, origin, onClose, children }: Props) {
+export function Panel({ title, closeLabel, origin, onClose, wide, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
 
@@ -74,7 +76,7 @@ export function Panel({ title, closeLabel, origin, onClose, children }: Props) {
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.06, transition: { duration: 0.22, ease: [0.5, 0, 0.8, 0.4] } }}
         transition={{ type: "spring", stiffness: 260, damping: 27, opacity: { duration: 0.15 } }}
-        className="relative flex max-h-[86svh] w-full flex-col rounded-t-2xl border-2 border-ink bg-paper sm:max-h-full sm:max-w-xl sm:rounded-2xl"
+        className={`relative flex max-h-[86svh] w-full flex-col rounded-t-2xl border-2 border-ink bg-paper sm:max-h-full sm:rounded-2xl ${wide ? "sm:max-w-3xl" : "sm:max-w-xl"}`}
       >
         <header className="flex items-start gap-3 border-b-2 border-ink/15 py-3 pr-3 pl-5 sm:pl-7">
           <h2 id="panel-title" className="grow py-1.5 text-xl leading-tight font-bold text-balance sm:text-2xl">

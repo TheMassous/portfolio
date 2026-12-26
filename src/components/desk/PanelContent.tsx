@@ -6,14 +6,18 @@ import {
   languages,
   profile,
   projects,
+  room,
   skills,
   text,
   ui,
+  wall,
   type Locale,
   type Project,
   type ProjectId,
 } from "@/content/portfolio";
 import { Assistant } from "./Assistant";
+import { LinkButton } from "./LinkButton";
+import { Certificate, PrintedCv } from "./right/Papers";
 import type { View } from "./scene";
 
 export function viewTitle(view: View, locale: Locale): string {
@@ -26,6 +30,10 @@ export function viewTitle(view: View, locale: Locale): string {
       return ui.allTitle[locale];
     case "assistant":
       return assistant.name[locale];
+    case "certificate":
+      return wall.find(({ id }) => id === view.id)?.name ?? room.certificate[locale];
+    case "cv":
+      return room.cv[locale];
   }
 }
 
@@ -46,22 +54,11 @@ export function PanelContent({ view, locale, onProject }: Props) {
       return <AllProjects locale={locale} onProject={onProject} />;
     case "assistant":
       return <Assistant locale={locale} onProject={onProject} />;
+    case "certificate":
+      return <Certificate id={view.id} locale={locale} />;
+    case "cv":
+      return <PrintedCv locale={locale} />;
   }
-}
-
-function LinkButton({ href, download, children }: { href: string; download?: boolean; children: ReactNode }) {
-  const external = href.startsWith("http");
-  return (
-    <a
-      href={href}
-      download={download}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className="inline-flex min-h-11 items-center rounded-lg bg-night px-4 py-2 font-semibold text-paper hover:bg-night-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ember"
-    >
-      {children}
-    </a>
-  );
 }
 
 function ProjectLinks({ project, locale }: { project: Project; locale: Locale }) {

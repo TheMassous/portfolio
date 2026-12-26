@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "check": "npm run lint && npm run build",
+    "gate": "node scripts/build-gate.mjs",
+    "room-right": "node scripts/build-right.mjs",
     "scene": "node scripts/build-scene.mjs && node scripts/build-lamp-off.mjs"
   },
   "dependencies": {
